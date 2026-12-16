@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Calculator | Yards and Bags for a Slab | MeasureTwice DIY</title>
+<meta name="description" content="Free concrete calculator: slab size and thickness in, cubic yards and 40/50/60/80 lb bag counts out — with bags-vs-truck guidance.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/concrete-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Concrete Calculator | Yards and Bags for a Slab | MeasureTwice DIY">
+<meta property="og:description" content="Free concrete calculator: slab size and thickness in, cubic yards and 40/50/60/80 lb bag counts out — with bags-vs-truck guidance.">
+<meta property="og:url" content="SITE_URL/concrete-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Concrete Calculator", "url": "SITE_URL/concrete-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free concrete calculator: slab size and thickness in, cubic yards and 40/50/60/80 lb bag counts out \u2014 with bags-vs-truck guidance."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 80 lb bags of concrete do I need for a 10\u00d710 slab?", "acceptedAnswer": {"@type": "Answer", "text": "A 10 \u00d7 10 ft slab at 4 inches thick is 33.3 cubic feet: 56 bags of 80 lb mix, or 59 bags with 5% waste. That is 1.23 cubic yards."}}, {"@type": "Question", "name": "How many bags of concrete are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "45 bags of 80 lb, 60 of 60 lb, 72 of 50 lb, or 90 of 40 lb. A cubic yard is 27 cubic feet and an 80 lb bag yields 0.60 cubic feet."}}, {"@type": "Question", "name": "How thick should a concrete slab be?", "acceptedAnswer": {"@type": "Answer", "text": "4 inches is standard for patios, walkways and shed floors; driveways are typically 4\u20136 inches. Local code and soil decide for anything structural."}}, {"@type": "Question", "name": "When is a ready-mix truck worth it?", "acceptedAnswer": {"@type": "Answer", "text": "Around one cubic yard and up. Beyond that, bagged mix usually costs more per yard and means lifting several thousand pounds by hand."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Concrete Calculator", "item": "SITE_URL/concrete-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Concrete Calculator</nav>
+<h1 class="page">Concrete Calculator</h1>
+<p class="lede">Enter the slab size and thickness to get cubic yards for a truck order and the number of bags of mix to buy, waste included.</p>
+
+<section class="tool" aria-label="Concrete calculator">
+<h2>Concrete calculator</h2>
+<form data-tool="concrete" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-length">Slab length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="10" data-kind="ft" required></div><div class="field"><label for="f-width">Slab width (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="10" data-kind="ft" required></div><div class="field"><label for="f-thickness">Thickness (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-thickness" name="thickness" type="number" inputmode="decimal" step="any" min="0" value="4" data-kind="in" required><span class="hint">4 in for patios and shed floors, 4–6 in for driveways.</span></div><div class="field"><label for="f-extra">Extra for waste (%)</label><input id="f-extra" name="extra" type="number" inputmode="decimal" step="any" min="0" value="5" required><span class="hint">5% on a firm level base, 10% is safer for a first pour.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How much concrete do you need?</h2>
+<p>Multiply length by width by thickness to get the volume, add a waste allowance, then either
+order that volume in cubic yards or divide it by the yield of one bag of mix. Bag yields are
+fixed by weight: an 80 lb bag makes 0.60 cubic feet, a 60 lb bag 0.45, a 50 lb bag 0.375 and a
+40 lb bag 0.30.</p>
+<div class="formula">cubic feet = length × width × thickness ÷ 12 &nbsp;·&nbsp; bags = cubic feet ÷ bag yield, rounded up</div>
+<h2>Worked example: a 10 × 10 ft patio slab, 4 inches thick</h2>
+<p>The slab is 100 sq ft at a third of a foot thick: 33.3 cubic feet, or
+<strong>1.23 cubic yards</strong>. In bags that is <strong>56 × 80 lb bags</strong> before
+waste — 59 with the calculator's 5% allowance — weighing well over two tons. That weight is
+the real decision: past about one cubic yard (45 × 80 lb bags), a ready-mix truck is usually
+cheaper than bags and saves hours of lifting and mixing. The full table is in our
+<a href="../guides/concrete-bags-chart/">concrete bags chart</a>.</p>
+<div class="callout"><strong>Check the subgrade and local rules.</strong> Thickness, reinforcement
+and permits for driveways and footings are set by local building codes and soil conditions.
+This calculator estimates material quantity only — it is not a structural design.</div>
+<h2>Bags or truck?</h2>
+<p>Bags suit small pads, post holes and repairs where you mix a little at a time. A truck suits
+anything you must pour in one continuous go, because concrete placed in batches hours apart
+forms weak cold joints. If your pour is over a yard and must be one piece, price the truck
+before you price the pallet.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many 80 lb bags of concrete do I need for a 10×10 slab?</h3><p>A 10 × 10 ft slab at 4 inches thick is 33.3 cubic feet: 56 bags of 80 lb mix, or 59 bags with 5% waste. That is 1.23 cubic yards.</p><h3>How many bags of concrete are in a cubic yard?</h3><p>45 bags of 80 lb, 60 of 60 lb, 72 of 50 lb, or 90 of 40 lb. A cubic yard is 27 cubic feet and an 80 lb bag yields 0.60 cubic feet.</p><h3>How thick should a concrete slab be?</h3><p>4 inches is standard for patios, walkways and shed floors; driveways are typically 4–6 inches. Local code and soil decide for anything structural.</p><h3>When is a ready-mix truck worth it?</h3><p>Around one cubic yard and up. Beyond that, bagged mix usually costs more per yard and means lifting several thousand pounds by hand.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart (guide)</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>

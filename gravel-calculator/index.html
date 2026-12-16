@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravel Calculator | Cubic Yards, Tons and Bags Needed | MeasureTwice DIY</title>
+<meta name="description" content="Free gravel calculator for driveways and paths: length, width and depth in, cubic yards, tons and bags out, with the density assumption stated.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/gravel-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Gravel Calculator | Cubic Yards, Tons and Bags Needed | MeasureTwice DIY">
+<meta property="og:description" content="Free gravel calculator for driveways and paths: length, width and depth in, cubic yards, tons and bags out, with the density assumption stated.">
+<meta property="og:url" content="SITE_URL/gravel-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Gravel Calculator", "url": "SITE_URL/gravel-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free gravel calculator for driveways and paths: length, width and depth in, cubic yards, tons and bags out, with the density assumption stated."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tons of gravel do I need for a 12\u00d720 driveway?", "acceptedAnswer": {"@type": "Answer", "text": "At 4 inches deep, a 12 \u00d7 20 ft driveway takes 2.96 cubic yards, which is about 4.15 tons at 1.4 tons per cubic yard \u2014 roughly 4.4 tons with a 5% settling allowance."}}, {"@type": "Question", "name": "How much area does a ton of gravel cover?", "acceptedAnswer": {"@type": "Answer", "text": "One ton is about 0.71 cubic yards at the assumed density, covering roughly 58 sq ft at 4 inches deep, 77 sq ft at 3 inches, or 115 sq ft at 2 inches."}}, {"@type": "Question", "name": "How many bags of gravel are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "54 bags of 0.5 cu ft. That is why bags suit small repairs and bulk delivery suits driveways."}}, {"@type": "Question", "name": "What density should I use for gravel?", "acceptedAnswer": {"@type": "Answer", "text": "About 1.4 US tons per cubic yard for crushed stone is a fair planning figure; the real range is roughly 1.35\u20131.5. Your supplier's own figure beats any calculator's."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Gravel Calculator", "item": "SITE_URL/gravel-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Gravel Calculator</nav>
+<h1 class="page">Gravel Calculator</h1>
+<p class="lede">Enter the area and depth to get gravel in cubic yards for bulk delivery, tons for a weighbridge order, and bags for a small job — density assumption shown, not hidden.</p>
+
+<section class="tool" aria-label="Gravel calculator">
+<h2>Gravel calculator</h2>
+<form data-tool="gravel" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-length">Length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="20" data-kind="ft" required></div><div class="field"><label for="f-width">Width (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="12" data-kind="ft" required></div><div class="field"><label for="f-depth">Gravel depth (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-depth" name="depth" type="number" inputmode="decimal" step="any" min="0" value="4" data-kind="in" required><span class="hint">3–4 in for a top-up or path, 4–6 in for a new driveway layer.</span></div><div class="field"><label for="f-extra">Extra for settling and uneven ground (%)</label><input id="f-extra" name="extra" type="number" inputmode="decimal" step="any" min="0" value="5" required><span class="hint">5% on a firm level base; 10% is safer on soft or rutted ground.</span></div><div class="field"><label for="f-density">Density (US tons per cubic yard)</label><input id="f-density" name="density" type="number" inputmode="decimal" step="any" min="0" value="1.4" required><span class="hint">Assumption: crushed stone is about 1.35–1.5 tons/yd³. Ask your supplier for theirs.</span></div><div class="field"><label for="f-bagSize">Bag size (cu ft)</label><input id="f-bagSize" name="bagSize" type="number" inputmode="decimal" step="any" min="0" value="0.5" required><span class="hint">Most bagged gravel is 0.5 cu ft per bag.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How much gravel do you need?</h2>
+<p>Gravel is sold three ways — by the cubic yard in bulk, by the ton on a weighbridge ticket,
+and by the bag at the store — so a useful answer has to give all three. The volume comes first:
+length × width × depth. Weight is volume times density, and this calculator states its density
+assumption plainly: <strong>1.4 US tons per cubic yard</strong> (about 2,800 lb) for typical
+crushed stone. Real figures run roughly 1.35–1.5 tons per yard depending on stone type,
+gradation and moisture, so confirm your supplier's number before ordering by weight — a small
+density difference is a real money difference on a multi-ton load.</p>
+<div class="formula">cubic yards = length × width × depth in inches ÷ 324 &nbsp;·&nbsp; tons = cubic yards × 1.4</div>
+<h2>Worked example: a 12 × 20 ft driveway at 4 inches</h2>
+<p>The driveway is 240 sq ft. At 4 inches deep that is 80 cubic feet, or
+<strong>2.96 cubic yards</strong> — <strong>4.15 tons</strong> at the assumed density, or
+160 bags of 0.5 cu ft. With the calculator's 5% allowance for settling and uneven ground, order
+about 3.11 cubic yards (4.36 tons). The bag figure makes the buying decision obvious: past
+roughly one cubic yard, bulk delivery is far cheaper per yard and saves handling hundreds of
+pounds of plastic bags. Bags still make sense for a small path repair or topping up one rutted
+patch. Our guide <a href="../guides/how-much-gravel-for-a-driveway/">how much gravel for a
+driveway</a> tabulates common driveway sizes at 3, 4 and 6 inches.</p>
+<h2>Choosing a depth</h2>
+<p>Depth depends on the job, not on habit. A decorative path or a top-up over a sound existing
+base needs about 2–3 inches. A new gravel driveway layer over a prepared base is typically
+4–6 inches of compacted material, often built in layers. Remember that loose gravel compacts:
+spread 4 inches loose and you may end with closer to 3.5 inches after driving on it, which is
+what the extra allowance is for. This calculator estimates material quantity only — base
+preparation, drainage and any local rules about driveways are separate questions.</p>
+<div class="callout"><strong>Order by volume when you can.</strong> A cubic yard is a cubic yard
+wet or dry. If the supplier sells by the ton, wet stone weighs more for the same coverage, so
+ask which density figure they use and compare quotes on the same basis.</div>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many tons of gravel do I need for a 12×20 driveway?</h3><p>At 4 inches deep, a 12 × 20 ft driveway takes 2.96 cubic yards, which is about 4.15 tons at 1.4 tons per cubic yard — roughly 4.4 tons with a 5% settling allowance.</p><h3>How much area does a ton of gravel cover?</h3><p>One ton is about 0.71 cubic yards at the assumed density, covering roughly 58 sq ft at 4 inches deep, 77 sq ft at 3 inches, or 115 sq ft at 2 inches.</p><h3>How many bags of gravel are in a cubic yard?</h3><p>54 bags of 0.5 cu ft. That is why bags suit small repairs and bulk delivery suits driveways.</p><h3>What density should I use for gravel?</h3><p>About 1.4 US tons per cubic yard for crushed stone is a fair planning figure; the real range is roughly 1.35–1.5. Your supplier's own figure beats any calculator's.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway? (guide)</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>

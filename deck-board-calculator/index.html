@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck Board Calculator | Boards and Screws Needed | MeasureTwice DIY</title>
+<meta name="description" content="Free deck board calculator: deck size, board width, gap, board length and waste in, boards to buy and a screw estimate out.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/deck-board-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Deck Board Calculator | Boards and Screws Needed | MeasureTwice DIY">
+<meta property="og:description" content="Free deck board calculator: deck size, board width, gap, board length and waste in, boards to buy and a screw estimate out.">
+<meta property="og:url" content="SITE_URL/deck-board-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Deck Board Calculator", "url": "SITE_URL/deck-board-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free deck board calculator: deck size, board width, gap, board length and waste in, boards to buy and a screw estimate out."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many deck boards do I need for a 12\u00d716 deck?", "acceptedAnswer": {"@type": "Answer", "text": "With 5.5 in boards and a 3/16 in gap running along the 16 ft length: 26 rows, 457.6 linear feet with 10% waste, so 29 boards at 16 ft."}}, {"@type": "Question", "name": "How many screws do I need for deck boards?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate two screws per board per joist. The 12 \u00d7 16 ft example above needs about 676 screws before spares, so buy a box that covers roughly 750."}}, {"@type": "Question", "name": "What gap should I leave between deck boards?", "acceptedAnswer": {"@type": "Answer", "text": "Around 1/8 to 3/16 in is a common planning figure for wood decking; composite makers specify their own gaps and fasteners. Follow the board maker's instructions over any calculator default."}}, {"@type": "Question", "name": "How much waste should I add for decking?", "acceptedAnswer": {"@type": "Answer", "text": "About 10% for a straight layout, 15% for diagonal, herringbone or picture-frame borders, plus a spare board or two for defects."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Deck Board Calculator", "item": "SITE_URL/deck-board-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Deck Board Calculator</nav>
+<h1 class="page">Deck Board Calculator</h1>
+<p class="lede">Enter the deck size and board dimensions to get the number of deck boards to buy — gap and waste included — plus a clearly labelled screw estimate.</p>
+
+<section class="tool" aria-label="Deck board calculator">
+<h2>Deck board calculator</h2>
+<form data-tool="deck" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-length">Deck length (direction boards run) (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="16" data-kind="ft" required></div><div class="field"><label for="f-width">Deck width (across the boards) (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="12" data-kind="ft" required></div><div class="field"><label for="f-boardWidth">Actual board width (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-boardWidth" name="boardWidth" type="number" inputmode="decimal" step="any" min="0" value="5.5" data-kind="in" required><span class="hint">A nominal 2×6 or 5/4×6 deck board is actually 5.5 in wide.</span></div><div class="field"><label for="f-gap">Gap between boards (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-gap" name="gap" type="number" inputmode="decimal" step="any" min="0" value="0.1875" data-kind="in" required><span class="hint">3/16 in (0.1875) is a common planning gap; follow the board maker's guidance.</span></div><div class="field"><label for="f-boardLength">Board length you will buy (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-boardLength" name="boardLength" type="number" inputmode="decimal" step="any" min="0" value="16" data-kind="ft" required><span class="hint">Common lengths are 8, 12 and 16 ft.</span></div><div class="field"><label for="f-waste">Waste allowance (%)</label><input id="f-waste" name="waste" type="number" inputmode="decimal" step="any" min="0" value="10" required><span class="hint">10% straight layout; 15% for diagonal or picture-frame borders.</span></div><div class="field"><label for="f-joistSpacing">Joist spacing (for screw estimate) (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-joistSpacing" name="joistSpacing" type="number" inputmode="decimal" step="any" min="0" value="16" data-kind="in" required><span class="hint">16 in on centre is common; used only for the screw estimate.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How many deck boards do you need?</h2>
+<p>Work in rows, not square feet. Each board covers its own width plus one gap, so divide the
+deck width by that combined figure to get the number of rows, multiply by the deck length for
+total linear feet, add waste, then divide by the board length you will buy and round up. The
+gap is small but real: ignoring it on a wide deck over-orders by a board or two, and spacing
+boards by eye without planning the last row is how you end with one embarrassingly narrow rip
+cut along the edge.</p>
+<div class="formula">rows = deck width ÷ (board width + gap), rounded up &nbsp;·&nbsp; boards = rows × length × (1 + waste %) ÷ board length, rounded up</div>
+<h2>Worked example: a 16 × 12 ft deck</h2>
+<p>Boards run along the 16 ft length. Across the 12 ft (144 in) width, 5.5 in boards with a
+3/16 in gap cover 5.6875 in each, so you need <strong>26 rows</strong>. That is 416 linear
+feet; with 10% waste, 457.6 linear feet. In 16 ft boards that is 28.6 — buy
+<strong>29 boards</strong>. The screw estimate assumes two screws where each row crosses each
+joist: at 16 in joist spacing there are 13 joists under a 16 ft run, so 26 × 13 × 2 =
+<strong>about 676 screws</strong> before spares. Treat that as an estimate for choosing a box
+size, not an exact count — butt joints, border boards and hidden-fastener systems all change it.</p>
+<h2>Assumptions and common mistakes</h2>
+<p>The maths assumes offcuts can be reused where butt joints are acceptable and staggered, which
+the waste allowance covers for a straight layout. Diagonal decking, herringbone and picture-frame
+borders waste more — use 15%. Using the nominal board width (6 in) instead of the actual width
+(5.5 in) under-orders every time. And board length choice matters: matching board length to deck
+length avoids butt joints entirely but may cost more per foot than shorter boards. This
+calculator estimates decking quantity only — framing, joist sizing, footings, stairs, railings
+and permits are structural and code questions for local rules and, where needed, a professional.</p>
+<div class="callout"><strong>Buy a couple of spare boards.</strong> Deck boards arrive with the
+odd split, bow or ugly knot, and a matching spare years later — same species, same profile,
+weathered the same way — is nearly impossible to find.</div>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many deck boards do I need for a 12×16 deck?</h3><p>With 5.5 in boards and a 3/16 in gap running along the 16 ft length: 26 rows, 457.6 linear feet with 10% waste, so 29 boards at 16 ft.</p><h3>How many screws do I need for deck boards?</h3><p>Estimate two screws per board per joist. The 12 × 16 ft example above needs about 676 screws before spares, so buy a box that covers roughly 750.</p><h3>What gap should I leave between deck boards?</h3><p>Around 1/8 to 3/16 in is a common planning figure for wood decking; composite makers specify their own gaps and fasteners. Follow the board maker's instructions over any calculator default.</p><h3>How much waste should I add for decking?</h3><p>About 10% for a straight layout, 15% for diagonal, herringbone or picture-frame borders, plus a spare board or two for defects.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring (guide)</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>

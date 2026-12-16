@@ -1,0 +1,5 @@
+# ads.txt placeholder — no publisher ID yet.
+# After AdSense approval, replace this file's contents with the line Google
+# gives you, which looks like:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Do NOT invent a publisher ID; use only the one from your AdSense account.

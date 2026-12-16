@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Calculator | Rolls Needed With Pattern Repeat | MeasureTwice DIY</title>
+<meta name="description" content="Free wallpaper calculator that counts strips, not square feet: room, roll size, repeat and match in, rolls to buy out.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/wallpaper-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Wallpaper Calculator | Rolls Needed With Pattern Repeat | MeasureTwice DIY">
+<meta property="og:description" content="Free wallpaper calculator that counts strips, not square feet: room, roll size, repeat and match in, rolls to buy out.">
+<meta property="og:url" content="SITE_URL/wallpaper-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Wallpaper Calculator", "url": "SITE_URL/wallpaper-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free wallpaper calculator that counts strips, not square feet: room, roll size, repeat and match in, rolls to buy out."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate how many rolls of wallpaper I need?", "acceptedAnswer": {"@type": "Answer", "text": "Work in strips: add 4 inches of trim to the wall height, round up to whole pattern repeats, divide the roll length by that strip length (rounded down) for strips per roll, then divide the strips your walls need by that number and round up."}}, {"@type": "Question", "name": "What is a pattern repeat?", "acceptedAnswer": {"@type": "Answer", "text": "The vertical distance before the design starts again, printed on the roll label. A bigger repeat means more paper is cut off each strip to line the pattern up."}}, {"@type": "Question", "name": "Should I subtract windows?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 keep windows in the count. The short pieces above and below a window come from roll ends, and subtracting them is a common cause of running one roll short."}}, {"@type": "Question", "name": "Why buy a spare roll?", "acceptedAnswer": {"@type": "Answer", "text": "Repairs and mistakes need paper from the same batch/lot, because colour varies between print runs. An unopened spare is cheap insurance; a mismatched patch is not."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Wallpaper Calculator", "item": "SITE_URL/wallpaper-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Wallpaper Calculator</nav>
+<h1 class="page">Wallpaper Calculator</h1>
+<p class="lede">Enter the room, the roll size from the label and the pattern repeat to get the number of rolls to buy — counted in strips, the honest way.</p>
+
+<section class="tool" aria-label="Wallpaper calculator">
+<h2>Wallpaper calculator</h2>
+<form data-tool="wallpaper" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-length">Room length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="12" data-kind="ft" required></div><div class="field"><label for="f-width">Room width (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="10" data-kind="ft" required></div><div class="field"><label for="f-height">Wall height (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-height" name="height" type="number" inputmode="decimal" step="any" min="0" value="8" data-kind="ft" required></div><div class="field"><label for="f-openings">Width of doors/openings to skip (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-openings" name="openings" type="number" inputmode="decimal" step="any" min="0" value="3" data-kind="ft" required><span class="hint">Total width of doors you will not paper over. Windows stay in the count.</span></div><div class="field"><label for="f-rollWidth">Roll width (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-rollWidth" name="rollWidth" type="number" inputmode="decimal" step="any" min="0" value="20.5" data-kind="in" required><span class="hint">US double rolls are often 20.5 in; European rolls 53 cm.</span></div><div class="field"><label for="f-rollLength">Roll length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-rollLength" name="rollLength" type="number" inputmode="decimal" step="any" min="0" value="33" data-kind="ft" required><span class="hint">A US double roll is about 33 ft; a European roll about 10.05 m.</span></div><div class="field"><label for="f-repeat">Pattern repeat (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-repeat" name="repeat" type="number" inputmode="decimal" step="any" min="0" value="21" data-kind="in" required><span class="hint">Printed on the label. Use 0 for plain or random-match paper.</span></div><div class="field"><label for="f-match">Pattern match</label><select id="f-match" name="match"><option value="straight" selected>Straight match</option><option value="drop">Drop / half-drop match</option><option value="random">Random / free match</option></select><span class="hint">Also on the label, next to the repeat.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How many rolls of wallpaper do you need?</h2>
+<p>Count strips, not square feet. Wallpaper goes up in full-height strips (drops), and the
+leftover at the end of each roll is usually too short to use — so an area calculation
+underestimates, sometimes badly. This calculator works the way decorators do: it adds trimming
+allowance to the wall height, rounds each strip up to whole pattern repeats so the design lines
+up, counts how many full strips a roll gives, then divides.</p>
+<div class="formula">strip length = (height + 4 in trim) rounded up to whole repeats<br>
+rolls = strips needed ÷ strips per roll, rounded up</div>
+<h2>Worked example: a 12 × 10 ft room, 8 ft walls</h2>
+<p>With 20.5 in × 33 ft double rolls and a 21 in straight repeat, each strip needs 96 + 4 = 100 in,
+rounded up to five repeats: 105 in. A 396 in roll gives 3 full strips. The room needs 27 strips
+after skipping one door, so you buy <strong>9 rolls</strong> — plus one spare from the same
+batch. The same room in plain, random-match paper needs fewer, which is why the repeat matters
+more than the room size. <a href="../guides/wallpaper-pattern-repeat-explained/">Pattern repeat,
+explained simply</a> shows the difference with pictures in words.</p>
+<div class="callout"><strong>Single vs double rolls.</strong> US wallpaper is often priced per
+single roll but sold only in double or triple rolls. Before ordering, confirm whether the price
+and the calculator's roll length describe the same physical roll.</div>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How do I calculate how many rolls of wallpaper I need?</h3><p>Work in strips: add 4 inches of trim to the wall height, round up to whole pattern repeats, divide the roll length by that strip length (rounded down) for strips per roll, then divide the strips your walls need by that number and round up.</p><h3>What is a pattern repeat?</h3><p>The vertical distance before the design starts again, printed on the roll label. A bigger repeat means more paper is cut off each strip to line the pattern up.</p><h3>Should I subtract windows?</h3><p>No — keep windows in the count. The short pieces above and below a window come from roll ends, and subtracting them is a common cause of running one roll short.</p><h3>Why buy a spare roll?</h3><p>Repairs and mistakes need paper from the same batch/lot, because colour varies between print runs. An unopened spare is cheap insurance; a mismatched patch is not.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained (guide)</a></li><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>

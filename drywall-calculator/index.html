@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drywall Calculator | How Many Sheets for a Room | MeasureTwice DIY</title>
+<meta name="description" content="Free drywall calculator: room size, openings, sheet size and waste in, sheets to buy out — with worked 12×12 example, walls and ceiling.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/drywall-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Drywall Calculator | How Many Sheets for a Room | MeasureTwice DIY">
+<meta property="og:description" content="Free drywall calculator: room size, openings, sheet size and waste in, sheets to buy out — with worked 12×12 example, walls and ceiling.">
+<meta property="og:url" content="SITE_URL/drywall-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Drywall Calculator", "url": "SITE_URL/drywall-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free drywall calculator: room size, openings, sheet size and waste in, sheets to buy out \u2014 with worked 12\u00d712 example, walls and ceiling."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many sheets of drywall for a 12\u00d712 room?", "acceptedAnswer": {"@type": "Answer", "text": "12 sheets of 4 \u00d7 8 ft for the walls (8 ft ceilings, one door and window deducted, 10% waste), or 17 sheets if you board the ceiling too."}}, {"@type": "Question", "name": "How much waste should I allow for drywall?", "acceptedAnswer": {"@type": "Answer", "text": "About 10% for a straightforward rectangular room, 15% where there are angled ceilings, many openings, or a first-time installer."}}, {"@type": "Question", "name": "Should I deduct doors and windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, by their area \u2014 about 21 sq ft for a door and 15 sq ft for a typical window. The waste allowance covers the awkward cuts around them."}}, {"@type": "Question", "name": "Are 4\u00d712 sheets better than 4\u00d78?", "acceptedAnswer": {"@type": "Answer", "text": "They cover half again as much per sheet and leave fewer joints to finish, but each sheet is far heavier and harder to manoeuvre through doors and up stairs."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Drywall Calculator", "item": "SITE_URL/drywall-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Drywall Calculator</nav>
+<h1 class="page">Drywall Calculator</h1>
+<p class="lede">Enter the room size, deduct the openings, pick a sheet size, and get the number of drywall sheets to buy, waste included.</p>
+
+<section class="tool" aria-label="Drywall calculator">
+<h2>Drywall calculator</h2>
+<form data-tool="drywall" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-length">Room length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="12" data-kind="ft" required></div><div class="field"><label for="f-width">Room width (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="12" data-kind="ft" required></div><div class="field"><label for="f-height">Ceiling height (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-height" name="height" type="number" inputmode="decimal" step="any" min="0" value="8" data-kind="ft" required></div><div class="field"><label for="f-openings">Doors and windows to deduct (<span class="unit-label" data-imp="sq ft" data-met="m²">sq ft</span>)</label><input id="f-openings" name="openings" type="number" inputmode="decimal" step="any" min="0" value="36" data-kind="sqft" required><span class="hint">Total area of openings. One door + one window is about 36 sq ft.</span></div><div class="field"><label for="f-sheetSize">Sheet size</label><select id="f-sheetSize" name="sheetSize"><option value="32" selected>4 × 8 ft (32 sq ft)</option><option value="40">4 × 10 ft (40 sq ft)</option><option value="48">4 × 12 ft (48 sq ft)</option></select><span class="hint">Longer sheets mean fewer joints, but more weight to handle.</span></div><div class="field"><label for="f-waste">Waste allowance (%)</label><input id="f-waste" name="waste" type="number" inputmode="decimal" step="any" min="0" value="10" required><span class="hint">10% is standard; 15% for angled ceilings or many small cuts.</span></div><div class="field"><label for="f-includeCeiling">Drywall the ceiling too?</label><input id="f-includeCeiling" name="includeCeiling" type="checkbox" style="width:auto"></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How many sheets of drywall do you need?</h2>
+<p>Add the four walls together — perimeter × ceiling height — deduct the doors and windows,
+add the ceiling if you are boarding it, allow for cutting waste, then divide by the area of one
+sheet and round up. You cannot buy part of a sheet, and running one sheet short on a Saturday
+afternoon is a special kind of misery, so the rounding and the waste allowance both matter.</p>
+<div class="formula">sheets = (perimeter × height − openings + ceiling) × (1 + waste %) ÷ sheet area, rounded up</div>
+<h2>Worked example: a 12 × 12 ft room, 8 ft ceilings</h2>
+<p>The walls total 48 × 8 = 384 sq ft. Deduct 36 sq ft for a door and a window and 348 sq ft
+remains; with 10% waste that is 382.8 sq ft. In standard 4 × 8 ft sheets (32 sq ft each) you
+need <strong>12 sheets</strong> for the walls. Board the ceiling too and the area rises to
+492 sq ft, or 541.2 with waste — <strong>17 sheets</strong>. Switching to 4 × 12 ft sheets
+(48 sq ft) drops those counts to 8 and 12 sheets respectively, with fewer joints to tape and
+finish, at the cost of handling much heavier boards. The full walk-through is in
+<a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">how many sheets of drywall
+for a 12×12 room</a>.</p>
+<h2>Common mistakes</h2>
+<p>Forgetting the waste allowance is the classic one: offcuts around doors, windows and corners
+rarely land where the next piece needs them. Counting only floor area is another — walls are
+perimeter × height, not length × width. And sheet choice is a handling decision as much as a
+maths one: a 4 × 12 sheet of 1/2 in drywall weighs roughly 80 lb, so ceiling work with long
+sheets really wants a lift or a second pair of hands. This calculator counts sheets only;
+screws, tape, joint compound, corner bead and any fire- or moisture-rated board requirements
+are separate — check local code where rated board is required, such as garages and bathrooms.</p>
+<div class="callout"><strong>Order one spare sheet.</strong> A damaged corner or a mis-cut
+around an outlet is normal. One extra sheet costs little, stores flat against a wall, and saves
+a second delivery fee.</div>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many sheets of drywall for a 12×12 room?</h3><p>12 sheets of 4 × 8 ft for the walls (8 ft ceilings, one door and window deducted, 10% waste), or 17 sheets if you board the ceiling too.</p><h3>How much waste should I allow for drywall?</h3><p>About 10% for a straightforward rectangular room, 15% where there are angled ceilings, many openings, or a first-time installer.</p><h3>Should I deduct doors and windows?</h3><p>Yes, by their area — about 21 sq ft for a door and 15 sq ft for a typical window. The waste allowance covers the awkward cuts around them.</p><h3>Are 4×12 sheets better than 4×8?</h3><p>They cover half again as much per sheet and leave fewer joints to finish, but each sheet is far heavier and harder to manoeuvre through doors and up stairs.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room? (guide)</a></li><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>

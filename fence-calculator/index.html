@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence Calculator | Posts, Panels and Pickets Needed | MeasureTwice DIY</title>
+<meta name="description" content="Free fence calculator: run length, gate width, panel width and post spacing in, posts, panels and pickets out — panels vs pickets explained.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/fence-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Fence Calculator | Posts, Panels and Pickets Needed | MeasureTwice DIY">
+<meta property="og:description" content="Free fence calculator: run length, gate width, panel width and post spacing in, posts, panels and pickets out — panels vs pickets explained.">
+<meta property="og:url" content="SITE_URL/fence-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Fence Calculator", "url": "SITE_URL/fence-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free fence calculator: run length, gate width, panel width and post spacing in, posts, panels and pickets out \u2014 panels vs pickets explained."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many fence posts do I need for 100 feet?", "acceptedAnswer": {"@type": "Answer", "text": "At 8 ft spacing: 14 posts (13 spaces plus the end post) and 13 panels. At 6 ft spacing the same run needs 18 posts and 17 panels."}}, {"@type": "Question", "name": "How many pickets do I need for 100 feet of fence?", "acceptedAnswer": {"@type": "Answer", "text": "About 210 pickets at 5.5 in wide with a 1/2 in gap and 5% waste. A solid privacy fence with no gap needs about 229 on the same maths."}}, {"@type": "Question", "name": "Why is there always one more post than panels?", "acceptedAnswer": {"@type": "Answer", "text": "Because panels fill the spaces between posts, and a straight run has a post at each end: 13 panels need 14 posts, just as a ladder with 13 gaps has 14 rungs."}}, {"@type": "Question", "name": "Does the calculator include rails and concrete?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rails, brackets, screws, gate hardware and post concrete are separate items; the calculator counts posts, panels and pickets only."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Fence Calculator", "item": "SITE_URL/fence-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Fence Calculator</nav>
+<h1 class="page">Fence Calculator</h1>
+<p class="lede">Enter the fence run and spacing to get posts, panels and pickets — with the end-post rule and the panels-or-pickets choice made explicit.</p>
+
+<section class="tool" aria-label="Fence calculator">
+<h2>Fence calculator</h2>
+<form data-tool="fence" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-runLength">Total fence length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-runLength" name="runLength" type="number" inputmode="decimal" step="any" min="0" value="100" data-kind="ft" required><span class="hint">Measure each straight run and add them together.</span></div><div class="field"><label for="f-gateWidth">Gate opening to deduct (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-gateWidth" name="gateWidth" type="number" inputmode="decimal" step="any" min="0" value="0" data-kind="ft" required><span class="hint">Total width of gates in the run. Leave at 0 for no gate.</span></div><div class="field"><label for="f-panelWidth">Panel / section width (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-panelWidth" name="panelWidth" type="number" inputmode="decimal" step="any" min="0" value="8" data-kind="ft" required><span class="hint">Pre-built panels are commonly 6 or 8 ft wide.</span></div><div class="field"><label for="f-postSpacing">Post spacing (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-postSpacing" name="postSpacing" type="number" inputmode="decimal" step="any" min="0" value="8" data-kind="ft" required><span class="hint">Usually matches the panel width: 6 or 8 ft.</span></div><div class="field"><label for="f-picketWidth">Picket width (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-picketWidth" name="picketWidth" type="number" inputmode="decimal" step="any" min="0" value="5.5" data-kind="in" required><span class="hint">A nominal 1×6 picket is actually 5.5 in wide.</span></div><div class="field"><label for="f-picketGap">Gap between pickets (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-picketGap" name="picketGap" type="number" inputmode="decimal" step="any" min="0" value="0.5" data-kind="in" required><span class="hint">Use 0 for a solid privacy fence with boards butted together.</span></div><div class="field"><label for="f-waste">Picket waste allowance (%)</label><input id="f-waste" name="waste" type="number" inputmode="decimal" step="any" min="0" value="5" required><span class="hint">5% covers splits, warps and the odd bad board.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How many posts, panels and pickets do you need?</h2>
+<p>A fence estimate has three counts, and two of them are alternatives. Posts come from spacing:
+divide the run by the post spacing, round up, and add one — because a fence has a post at both
+ends, which is the single most common fence-counting mistake. Panels come from width: run
+divided by panel width, rounded up. Pickets, if you are building board by board instead of
+using pre-built panels, come from picket width plus gap. Buy panels <em>or</em> pickets and
+rails, not both.</p>
+<div class="formula">posts = run ÷ post spacing, rounded up, + 1 &nbsp;·&nbsp; panels = run ÷ panel width, rounded up &nbsp;·&nbsp; pickets = run × 12 ÷ (picket width + gap) × (1 + waste %)</div>
+<h2>Worked example: 100 ft of fence, 8 ft panels</h2>
+<p>At 8 ft spacing, 100 ÷ 8 = 12.5, rounded up to 13 spaces — so <strong>14 posts</strong> and
+<strong>13 panels</strong>, with the last panel cut down or the spacing evened out. Built from
+pickets instead, 5.5 in pickets with a 1/2 in gap cover 6 in each: 1,200 in ÷ 6 = 200 pickets,
+or <strong>210</strong> with 5% waste for splits and warped boards. A 50 ft run in 6 ft panels
+needs 10 posts and 9 panels, or 105 pickets on the same picket maths.</p>
+<h2>What this calculator does not count</h2>
+<p>Rails for a picket fence (usually two or three per section), post concrete, brackets,
+screws, gate hardware and the gate itself are separate line items. Corner, end and gate posts
+often need to be larger or set deeper than line posts. Post depth, footing size, fence height
+limits, property lines and permits are local-code questions — check them before digging, and
+have underground utilities marked before any post hole is dug. Our
+<a href="../concrete-calculator/">concrete calculator</a> can estimate bagged mix once you know
+your hole size and count.</p>
+<div class="callout"><strong>Measure the run honestly.</strong> Walk the line with a tape, add
+each straight section, and deduct gate openings. Guessing a fence length from the property
+description is how people end up two panels short — or with a panel they cannot return.</div>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many fence posts do I need for 100 feet?</h3><p>At 8 ft spacing: 14 posts (13 spaces plus the end post) and 13 panels. At 6 ft spacing the same run needs 18 posts and 17 panels.</p><h3>How many pickets do I need for 100 feet of fence?</h3><p>About 210 pickets at 5.5 in wide with a 1/2 in gap and 5% waste. A solid privacy fence with no gap needs about 229 on the same maths.</p><h3>Why is there always one more post than panels?</h3><p>Because panels fill the spaces between posts, and a straight run has a post at each end: 13 panels need 14 posts, just as a ladder with 13 gaps has 14 rungs.</p><h3>Does the calculator include rails and concrete?</h3><p>No. Rails, brackets, screws, gate hardware and post concrete are separate items; the calculator counts posts, panels and pickets only.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>

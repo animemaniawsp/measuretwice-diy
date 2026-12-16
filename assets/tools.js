@@ -1,0 +1,241 @@
+
+"use strict";
+/* MeasureTwice DIY calculators. Canonical units inside: feet, inches, sq ft, US gallons.
+   Pure functions are exported for Node tests; DOM code only runs in a browser. */
+function pos(v, name){ if(!(v>0) || !isFinite(v)) throw new Error(name+" must be a number greater than zero."); return v; }
+function nonNeg(v, name){ if(!(v>=0) || !isFinite(v)) throw new Error(name+" cannot be negative."); return v; }
+
+function paintCalc(o){
+  pos(o.length,"Room length"); pos(o.width,"Room width"); pos(o.height,"Ceiling height");
+  nonNeg(o.doors,"Doors"); nonNeg(o.windows,"Windows"); pos(o.coats,"Coats"); pos(o.coverage,"Coverage");
+  var wall = 2*(o.length+o.width)*o.height - o.doors*21 - o.windows*15;
+  if(wall<=0) throw new Error("Doors and windows cover the whole wall area — check your numbers.");
+  var ceiling = o.includeCeiling ? o.length*o.width : 0;
+  var area = wall + ceiling;
+  var gallons = area*o.coats/o.coverage;
+  var quarts = Math.ceil(gallons*4);
+  var buy;
+  if(quarts<=3) buy = quarts+(quarts===1?" quart":" quarts");
+  else { var g=Math.floor(quarts/4), q=quarts%4; if(q===3){g+=1;q=0;}
+    buy = g+(g===1?" gallon":" gallons")+(q? " + "+q+(q===1?" quart":" quarts"):""); }
+  return {wallArea:wall, ceilingArea:ceiling, area:area, gallons:gallons, liters:gallons*3.78541, buy:buy};
+}
+function tileCalc(o){
+  pos(o.area,"Area"); pos(o.tileLength,"Tile length"); pos(o.tileWidth,"Tile width");
+  nonNeg(o.grout,"Grout joint"); nonNeg(o.waste,"Waste"); pos(o.perBox,"Tiles per box");
+  var coverage = (o.tileLength+o.grout)*(o.tileWidth+o.grout)/144;
+  var tiles = Math.ceil(o.area*(1+o.waste/100)/coverage);
+  return {coveragePerTile:coverage, tiles:tiles, boxes:Math.ceil(tiles/o.perBox),
+          areaWithWaste:o.area*(1+o.waste/100)};
+}
+function mulchCalc(o){
+  pos(o.length,"Bed length"); pos(o.width,"Bed width"); pos(o.depth,"Depth");
+  nonNeg(o.extra,"Extra"); pos(o.bagSize,"Bag size");
+  var cuFt = o.length*o.width*(o.depth/12)*(1+o.extra/100);
+  return {area:o.length*o.width, cuFt:cuFt, cuYd:cuFt/27, bags:Math.ceil(cuFt/o.bagSize),
+          liters:cuFt*28.3168};
+}
+function flooringCalc(o){
+  pos(o.length,"Room length"); pos(o.width,"Room width"); pos(o.boxCoverage,"Coverage per box");
+  nonNeg(o.waste,"Waste"); nonNeg(o.pricePerBox,"Price per box");
+  var area=o.length*o.width, order=area*(1+o.waste/100), boxes=Math.ceil(order/o.boxCoverage);
+  return {area:area, orderArea:order, boxes:boxes, purchased:boxes*o.boxCoverage,
+          cost:boxes*o.pricePerBox, perimeter:2*(o.length+o.width)};
+}
+function concreteCalc(o){
+  pos(o.length,"Slab length"); pos(o.width,"Slab width"); pos(o.thickness,"Thickness");
+  nonNeg(o.extra,"Extra");
+  var cuFt=o.length*o.width*(o.thickness/12)*(1+o.extra/100);
+  return {cuFt:cuFt, cuYd:cuFt/27, cuM:cuFt*0.0283168,
+          bags80:Math.ceil(cuFt/0.60), bags60:Math.ceil(cuFt/0.45),
+          bags50:Math.ceil(cuFt/0.375), bags40:Math.ceil(cuFt/0.30)};
+}
+function wallpaperCalc(o){
+  pos(o.length,"Room length"); pos(o.width,"Room width"); pos(o.height,"Wall height");
+  nonNeg(o.openings,"Openings width"); pos(o.rollWidth,"Roll width"); pos(o.rollLength,"Roll length");
+  nonNeg(o.repeat,"Pattern repeat");
+  var stripIn = o.height*12+4;
+  if(o.repeat>0 && o.match!=="random"){
+    stripIn = Math.ceil(stripIn/o.repeat)*o.repeat;
+    if(o.match==="drop") stripIn += o.repeat/2;
+  }
+  var perRoll = Math.floor(o.rollLength*12/stripIn);
+  if(perRoll<1) throw new Error("One strip is longer than the whole roll — check the wall height, roll length and pattern repeat.");
+  var strips = 2*Math.ceil(o.length*12/o.rollWidth) + 2*Math.ceil(o.width*12/o.rollWidth)
+             - Math.floor(o.openings*12/o.rollWidth);
+  if(strips<1) throw new Error("Openings cover the whole room — check your numbers.");
+  return {stripLengthIn:stripIn, stripsPerRoll:perRoll, strips:strips,
+          rolls:Math.ceil(strips/perRoll)};
+}
+function gravelCalc(o){
+  pos(o.length,"Length"); pos(o.width,"Width"); pos(o.depth,"Depth");
+  nonNeg(o.extra,"Extra"); pos(o.density,"Density"); pos(o.bagSize,"Bag size");
+  var cuFt=o.length*o.width*(o.depth/12)*(1+o.extra/100), cuYd=cuFt/27;
+  return {area:o.length*o.width, cuFt:cuFt, cuYd:cuYd, cuM:cuFt*0.0283168,
+          tons:cuYd*o.density, tonnes:cuYd*o.density*0.907185,
+          bags:Math.ceil(cuFt/o.bagSize)};
+}
+function drywallCalc(o){
+  pos(o.length,"Room length"); pos(o.width,"Room width"); pos(o.height,"Ceiling height");
+  nonNeg(o.openings,"Openings area"); nonNeg(o.waste,"Waste");
+  var sheetArea=Number(o.sheetSize); pos(sheetArea,"Sheet size");
+  var wall=2*(o.length+o.width)*o.height-o.openings;
+  if(wall<=0) throw new Error("Openings cover the whole wall area — check your numbers.");
+  var ceiling=o.includeCeiling? o.length*o.width:0, area=wall+ceiling;
+  var areaWithWaste=area*(1+o.waste/100);
+  return {wallArea:wall, ceilingArea:ceiling, area:area, areaWithWaste:areaWithWaste,
+          sheetArea:sheetArea, sheets:Math.ceil(areaWithWaste/sheetArea)};
+}
+function deckCalc(o){
+  pos(o.length,"Deck length"); pos(o.width,"Deck width"); pos(o.boardWidth,"Board width");
+  nonNeg(o.gap,"Gap"); pos(o.boardLength,"Board length"); nonNeg(o.waste,"Waste");
+  pos(o.joistSpacing,"Joist spacing");
+  var rows=Math.ceil((o.width*12+o.gap)/(o.boardWidth+o.gap));
+  var linearFt=rows*o.length, linearWithWaste=linearFt*(1+o.waste/100);
+  var joists=Math.ceil(o.length*12/o.joistSpacing)+1;
+  return {area:o.length*o.width, rows:rows, linearFt:linearFt,
+          linearWithWaste:linearWithWaste, boards:Math.ceil(linearWithWaste/o.boardLength),
+          joists:joists, screws:rows*joists*2};
+}
+function fenceCalc(o){
+  pos(o.runLength,"Fence length"); nonNeg(o.gateWidth,"Gate width");
+  pos(o.panelWidth,"Panel width"); pos(o.postSpacing,"Post spacing");
+  pos(o.picketWidth,"Picket width"); nonNeg(o.picketGap,"Picket gap"); nonNeg(o.waste,"Waste");
+  var net=o.runLength-o.gateWidth;
+  if(net<=0) throw new Error("The gate is as wide as the whole fence — check your numbers.");
+  return {netLength:net, sections:Math.ceil(net/o.panelWidth),
+          posts:Math.ceil(net/o.postSpacing)+1,
+          pickets:Math.ceil(net*12/(o.picketWidth+o.picketGap)*(1+o.waste/100))};
+}
+var CALC={paintCalc:paintCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
+          flooringCalc:flooringCalc,concreteCalc:concreteCalc,wallpaperCalc:wallpaperCalc,
+          gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc};
+if(typeof module!=="undefined" && module.exports){ module.exports=CALC; }
+
+if(typeof document!=="undefined"){
+  var FACTOR={ft:0.3048,in:2.54,sqft:0.092903,coverage:0.024543};
+  function fmt(n,d){ return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function readForm(form){
+    var units=form.querySelector("[name=units]").value, vals={units:units};
+    form.querySelectorAll("input,select").forEach(function(el){
+      if(el.name==="units") return;
+      if(el.type==="checkbox"){ vals[el.name]=el.checked; return; }
+      if(el.tagName==="SELECT"){ vals[el.name]=el.value; return; }
+      var v=parseFloat(el.value);
+      if(el.dataset.kind && units==="metric") v=v/FACTOR[el.dataset.kind];
+      vals[el.name]=v;
+    });
+    return vals;
+  }
+  function render(form, headline, rows, note){
+    var box=form.parentElement.querySelector(".result");
+    var h='<div class="headline">'+headline+"</div>";
+    if(rows.length){ h+="<table><tbody>"+rows.map(function(r){
+      return "<tr><th scope='row'>"+r[0]+"</th><td>"+r[1]+"</td></tr>";}).join("")+"</tbody></table>"; }
+    if(note) h+='<p class="note">'+note+"</p>";
+    box.innerHTML=h; box.hidden=false;
+    var err=form.parentElement.querySelector(".error"); if(err) err.hidden=true;
+  }
+  function fail(form,msg){
+    var err=form.parentElement.querySelector(".error");
+    err.textContent=msg; err.hidden=false;
+    form.parentElement.querySelector(".result").hidden=true;
+  }
+  var HANDLERS={
+    paint:function(v){ var r=paintCalc(v), m=v.units==="metric";
+      render(this, m? "Buy about "+fmt(r.liters,1)+" litres" : "Buy "+r.buy,
+        [["Wall area to paint", m? fmt(r.wallArea*0.092903,1)+" m²" : fmt(r.wallArea,0)+" sq ft"],
+         ["Ceiling", v.includeCeiling? (m? fmt(r.ceilingArea*0.092903,1)+" m²" : fmt(r.ceilingArea,0)+" sq ft") : "Not included"],
+         ["Paint needed, "+v.coats+" coat(s)", fmt(r.gallons,2)+" US gallons ("+fmt(r.liters,1)+" L)"]],
+        "Assumes 21 sq ft per door and 15 sq ft per window. Coverage comes from the can — check yours before buying."); },
+    tile:function(v){ if(v.units==="metric"){ /* area/box already canonical; tile dims converted via kind=in */ }
+      var r=tileCalc(v), m=v.units==="metric";
+      render(this, "Buy "+r.tiles+" tiles ("+r.boxes+" boxes)",
+        [["Area including "+fmt(v.waste,0)+"% waste", m? fmt(r.areaWithWaste*0.092903,1)+" m²" : fmt(r.areaWithWaste,1)+" sq ft"],
+         ["Coverage per tile incl. grout joint", fmt(r.coveragePerTile,3)+" sq ft"],
+         ["Boxes at "+fmt(v.perBox,0)+" tiles per box", r.boxes]],
+        "Keep one unopened box if the store allows returns — dye lots vary and future repairs need a match."); },
+    mulch:function(v){ var r=mulchCalc(v), m=v.units==="metric";
+      render(this, m? "You need about "+fmt(r.liters,0)+" litres of mulch"
+                    : "You need "+fmt(r.cuYd,2)+" cubic yards, or "+r.bags+" bags",
+        [["Bed area", m? fmt(r.area*0.092903,1)+" m²" : fmt(r.area,0)+" sq ft"],
+         ["Volume", fmt(r.cuFt,1)+" cu ft ("+fmt(r.cuYd,2)+" cu yd / "+fmt(r.liters,0)+" L)"],
+         ["Bags of "+fmt(v.bagSize,1)+" cu ft", r.bags]],
+        "One cubic yard covers 108 sq ft at 3 inches deep. Bagged mulch is sold by volume, not weight."); },
+    flooring:function(v){ var r=flooringCalc(v), m=v.units==="metric";
+      var rows=[["Floor area", m? fmt(r.area*0.092903,1)+" m²" : fmt(r.area,0)+" sq ft"],
+        ["Order area incl. "+fmt(v.waste,0)+"% waste", m? fmt(r.orderArea*0.092903,1)+" m²" : fmt(r.orderArea,1)+" sq ft"],
+        ["Flooring purchased", m? fmt(r.purchased*0.092903,1)+" m²" : fmt(r.purchased,1)+" sq ft"],
+        ["Room perimeter (for trim)", m? fmt(r.perimeter*0.3048,1)+" m" : fmt(r.perimeter,0)+" ft"]];
+      if(v.pricePerBox>0) rows.push(["Estimated material cost","$"+fmt(r.cost,2)]);
+      render(this,"Buy "+r.boxes+" boxes",rows,
+        "Buy all boxes from the same production lot, and keep one spare box for future repairs."); },
+    concrete:function(v){ var r=concreteCalc(v);
+      render(this,"You need "+fmt(r.cuYd,2)+" cubic yards of concrete",
+        [["Volume",fmt(r.cuFt,1)+" cu ft ("+fmt(r.cuM,2)+" m³)"],
+         ["80 lb bags (0.60 cu ft each)",r.bags80],
+         ["60 lb bags (0.45 cu ft each)",r.bags60],
+         ["50 lb bags (0.375 cu ft each)",r.bags50],
+         ["40 lb bags (0.30 cu ft each)",r.bags40],
+         ["Weight of the 80 lb option",fmt(r.bags80*80,0)+" lb"]],
+        "Past about 1 cubic yard (45 × 80 lb bags), price a ready-mix truck — it is usually cheaper and far less lifting."); },
+    wallpaper:function(v){ var r=wallpaperCalc(v), m=v.units==="metric";
+      render(this,"Buy "+r.rolls+" rolls",
+        [["Strips (drops) needed",r.strips],
+         ["Length of each strip incl. trim & repeat", m? fmt(r.stripLengthIn*2.54,0)+" cm" : fmt(r.stripLengthIn,1)+" in"],
+         ["Full strips per roll",r.stripsPerRoll]],
+        "Order one spare roll from the same batch/lot number. US wallpaper is often priced per single roll but sold in double rolls — check what you are actually buying."); },
+    gravel:function(v){ var r=gravelCalc(v), m=v.units==="metric";
+      render(this, m? "You need about "+fmt(r.cuM,2)+" m³ ("+fmt(r.tonnes,2)+" tonnes)"
+                    : "You need "+fmt(r.cuYd,2)+" cubic yards ("+fmt(r.tons,2)+" tons)",
+        [["Area", m? fmt(r.area*0.092903,1)+" m²" : fmt(r.area,0)+" sq ft"],
+         ["Volume", fmt(r.cuFt,1)+" cu ft ("+fmt(r.cuYd,2)+" cu yd / "+fmt(r.cuM,2)+" m³)"],
+         ["Weight at "+fmt(v.density,2)+" tons per cu yd", fmt(r.tons,2)+" US tons ("+fmt(r.tonnes,2)+" tonnes)"],
+         ["Bags of "+fmt(v.bagSize,2)+" cu ft", r.bags]],
+        "Density varies by stone type and moisture — confirm the tons-per-yard figure with your supplier before ordering by weight."); },
+    drywall:function(v){ var r=drywallCalc(v), m=v.units==="metric";
+      render(this,"Buy "+r.sheets+" sheets",
+        [["Wall area after openings", m? fmt(r.wallArea*0.092903,1)+" m²" : fmt(r.wallArea,0)+" sq ft"],
+         ["Ceiling", v.includeCeiling? (m? fmt(r.ceilingArea*0.092903,1)+" m²" : fmt(r.ceilingArea,0)+" sq ft") : "Not included"],
+         ["Area incl. "+fmt(v.waste,0)+"% waste", m? fmt(r.areaWithWaste*0.092903,1)+" m²" : fmt(r.areaWithWaste,1)+" sq ft"],
+         ["Coverage per sheet", fmt(r.sheetArea,0)+" sq ft"]],
+        "Sheet sizes are the nominal imperial sizes sold in North America. Longer sheets mean fewer joints to tape, but they are heavier and harder to carry."); },
+    deck:function(v){ var r=deckCalc(v), m=v.units==="metric";
+      render(this,"Buy "+r.boards+" boards",
+        [["Deck area", m? fmt(r.area*0.092903,1)+" m²" : fmt(r.area,0)+" sq ft"],
+         ["Rows of boards across the width", r.rows],
+         ["Board length incl. "+fmt(v.waste,0)+"% waste", m? fmt(r.linearWithWaste*0.3048,1)+" m" : fmt(r.linearWithWaste,1)+" linear ft"],
+         ["Screws (estimate, 2 per board per joist)", fmt(r.screws,0)]],
+        "Screw count is an estimate: it assumes two screws where each row crosses each joist, before spares. Buy a box size that covers it with some left over."); },
+    fence:function(v){ var r=fenceCalc(v), m=v.units==="metric";
+      render(this,"Buy "+r.posts+" posts and "+r.sections+" panels — or "+r.pickets+" pickets",
+        [["Fence length after gate", m? fmt(r.netLength*0.3048,1)+" m" : fmt(r.netLength,1)+" ft"],
+         ["Posts at "+fmt(v.postSpacing,1)+" ft spacing (incl. both ends)", r.posts],
+         ["Panels/sections of "+fmt(v.panelWidth,1)+" ft", r.sections],
+         ["Pickets incl. "+fmt(v.waste,0)+"% waste (picket fence instead of panels)", r.pickets]],
+        "Panels and pickets are alternatives — buy one system, not both. Corner, end and gate posts may need to be heavier; rails, brackets and post concrete are separate items."); }
+  };
+  document.querySelectorAll("form[data-tool]").forEach(function(form){
+    var unitsSel=form.querySelector("[name=units]");
+    var prevUnits=unitsSel.value;
+    unitsSel.addEventListener("change",function(){
+      var toMetric=unitsSel.value==="metric";
+      form.querySelectorAll("input[data-kind]").forEach(function(el){
+        var v=parseFloat(el.value); if(!isFinite(v)) return;
+        var f=FACTOR[el.dataset.kind];
+        el.value=Math.round((toMetric? v*f : v/f)*100)/100;
+      });
+      form.querySelectorAll(".unit-label").forEach(function(s){
+        s.textContent=toMetric? s.dataset.met : s.dataset.imp;
+      });
+      prevUnits=unitsSel.value; run();
+    });
+    function run(){
+      try{ HANDLERS[form.dataset.tool].call(form, readForm(form)); }
+      catch(e){ fail(form,e.message); }
+    }
+    form.addEventListener("submit",function(e){ e.preventDefault(); run(); });
+    form.addEventListener("input",run);
+    run();
+  });
+}

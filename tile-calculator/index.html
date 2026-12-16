@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Calculator | How Many Tiles and Boxes to Buy | MeasureTwice DIY</title>
+<meta name="description" content="Free tile calculator: area, tile size, grout joint and waste in, tiles and boxes out — with formula, worked example and waste guide.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/tile-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Tile Calculator | How Many Tiles and Boxes to Buy | MeasureTwice DIY">
+<meta property="og:description" content="Free tile calculator: area, tile size, grout joint and waste in, tiles and boxes out — with formula, worked example and waste guide.">
+<meta property="og:url" content="SITE_URL/tile-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Tile Calculator", "url": "SITE_URL/tile-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free tile calculator: area, tile size, grout joint and waste in, tiles and boxes out \u2014 with formula, worked example and waste guide."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tiles do I need for a 10\u00d712 room?", "acceptedAnswer": {"@type": "Answer", "text": "120 sq ft needs 130 tiles at 12\u00d712 in, 65 at 12\u00d724 in, or 33 at 24\u00d724 in \u2014 each including 10% extra and 1/8 in grout joints."}}, {"@type": "Question", "name": "Do I count the grout joint in the tile size?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each tile plus half a joint on every side is the floor area it covers, so the calculator adds one full joint to the tile's length and width."}}, {"@type": "Question", "name": "How much extra tile should I buy?", "acceptedAnswer": {"@type": "Answer", "text": "About 10% for a straight layout, 15% for diagonal, and 20% for herringbone or a first tiling job. Running short mid-job is far worse than one spare box."}}, {"@type": "Question", "name": "Can I use this for a shower wall or backsplash?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 enter the wall area instead of the floor area. For several surfaces, calculate each one and add the tile counts together."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Tile Calculator", "item": "SITE_URL/tile-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Tile Calculator</nav>
+<h1 class="page">Tile Calculator</h1>
+<p class="lede">Enter the area and tile size to get the number of tiles and boxes to buy, grout joint and cutting waste included.</p>
+
+<section class="tool" aria-label="Tile calculator">
+<h2>Tile calculator</h2>
+<form data-tool="tile" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-area">Area to tile (<span class="unit-label" data-imp="sq ft" data-met="m²">sq ft</span>)</label><input id="f-area" name="area" type="number" inputmode="decimal" step="any" min="0" value="120" data-kind="sqft" required><span class="hint">Length × width. For an L-shape, add the rectangles together.</span></div><div class="field"><label for="f-tileLength">Tile length (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-tileLength" name="tileLength" type="number" inputmode="decimal" step="any" min="0" value="12" data-kind="in" required></div><div class="field"><label for="f-tileWidth">Tile width (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-tileWidth" name="tileWidth" type="number" inputmode="decimal" step="any" min="0" value="24" data-kind="in" required></div><div class="field"><label for="f-grout">Grout joint (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-grout" name="grout" type="number" inputmode="decimal" step="any" min="0" value="0.125" data-kind="in" required><span class="hint">1/8 in (0.125) is typical for floors.</span></div><div class="field"><label for="f-waste">Extra for cuts and breakage (%)</label><input id="f-waste" name="waste" type="number" inputmode="decimal" step="any" min="0" value="10" required><span class="hint">10% straight layout, 15% diagonal, 20% herringbone.</span></div><div class="field"><label for="f-perBox">Tiles per box</label><input id="f-perBox" name="perBox" type="number" inputmode="decimal" step="1" min="0" value="10" required><span class="hint">Printed on the box label.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How many tiles do you need?</h2>
+<p>Divide the area by what one tile covers, add an allowance for cuts, and round up — twice:
+once to whole tiles, once to whole boxes. This calculator counts each tile at its size plus one
+grout joint, because that is the patch of floor a laid tile really occupies.</p>
+<div class="formula">tiles = area × (1 + waste %) ÷ ((tile length + joint) × (tile width + joint) ÷ 144), rounded up</div>
+<h2>Worked example: a 10 × 12 ft kitchen floor</h2>
+<p>The floor is 120 sq ft. A 12 × 24 in tile with a 1/8 in joint covers about 2.03 sq ft, so
+the bare count is 59 tiles. Add the standard 10% for cuts and breakage and you get
+<strong>65 tiles</strong> — at 10 tiles per box, buy <strong>7 boxes</strong>. The same floor in
+12 × 12 in tile needs 130 tiles; in 24 × 24 in, just 33. Bigger tiles mean fewer grout lines
+and usually a faster install, but they are less forgiving of an uneven floor.</p>
+<h2>How much extra should you buy?</h2>
+<p>The waste allowance is where tile estimates succeed or fail. A straight grid in a square room
+gets by on 10%. Diagonal layouts, herringbone, small mosaics and rooms full of corners justify
+15–20%. Our guide <a href="../guides/how-much-extra-tile-to-buy/">how much extra tile to
+buy</a> breaks it down by layout, with a chart.</p>
+<div class="callout"><strong>One dye lot.</strong> Tiles from different production runs can
+differ slightly in shade and size. Buy the whole job at once, check the lot number on every box
+matches, and keep a few spare tiles for future repairs.</div>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many tiles do I need for a 10×12 room?</h3><p>120 sq ft needs 130 tiles at 12×12 in, 65 at 12×24 in, or 33 at 24×24 in — each including 10% extra and 1/8 in grout joints.</p><h3>Do I count the grout joint in the tile size?</h3><p>Yes. Each tile plus half a joint on every side is the floor area it covers, so the calculator adds one full joint to the tile's length and width.</p><h3>How much extra tile should I buy?</h3><p>About 10% for a straight layout, 15% for diagonal, and 20% for herringbone or a first tiling job. Running short mid-job is far worse than one spare box.</p><h3>Can I use this for a shower wall or backsplash?</h3><p>Yes — enter the wall area instead of the floor area. For several surfaces, calculate each one and add the tile counts together.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy? (guide)</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>

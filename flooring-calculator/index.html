@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flooring Calculator | How Many Boxes to Buy | MeasureTwice DIY</title>
+<meta name="description" content="Free flooring calculator for laminate and vinyl plank: room size, box coverage and waste in, boxes and cost out, with waste-by-layout chart.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/flooring-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Flooring Calculator | How Many Boxes to Buy | MeasureTwice DIY">
+<meta property="og:description" content="Free flooring calculator for laminate and vinyl plank: room size, box coverage and waste in, boxes and cost out, with waste-by-layout chart.">
+<meta property="og:url" content="SITE_URL/flooring-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Flooring Calculator", "url": "SITE_URL/flooring-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free flooring calculator for laminate and vinyl plank: room size, box coverage and waste in, boxes and cost out, with waste-by-layout chart."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many boxes of laminate do I need for a 12\u00d712 room?", "acceptedAnswer": {"@type": "Answer", "text": "144 sq ft plus 10% waste is 158.4 sq ft. At 20 sq ft per box that is 8 boxes; at 24 sq ft per box it is 7."}}, {"@type": "Question", "name": "How much waste should I add for laminate flooring?", "acceptedAnswer": {"@type": "Answer", "text": "About 10% for a straight layout, 15% for diagonal or an L-shaped room, and 15\u201320% for herringbone. Small, chopped-up rooms waste more than big square ones."}}, {"@type": "Question", "name": "Does the calculator include underlayment?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 underlayment is sold separately by the roll. Divide your floor area by the roll's coverage and round up; many rolls cover about 100 sq ft."}}, {"@type": "Question", "name": "Should I deduct kitchen cabinets or a bathtub?", "acceptedAnswer": {"@type": "Answer", "text": "Deduct anything fixed that the flooring will not go under. When in doubt, leave it in \u2014 the extra material becomes your repair stock."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Flooring Calculator", "item": "SITE_URL/flooring-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Flooring Calculator</nav>
+<h1 class="page">Flooring Calculator</h1>
+<p class="lede">Enter the room size and the coverage printed on the carton to get the number of boxes of laminate or vinyl plank to buy, waste included.</p>
+
+<section class="tool" aria-label="Flooring calculator">
+<h2>Flooring calculator</h2>
+<form data-tool="flooring" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-length">Room length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="12" data-kind="ft" required></div><div class="field"><label for="f-width">Room width (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="10" data-kind="ft" required></div><div class="field"><label for="f-boxCoverage">Coverage per box (<span class="unit-label" data-imp="sq ft" data-met="m²">sq ft</span>)</label><input id="f-boxCoverage" name="boxCoverage" type="number" inputmode="decimal" step="any" min="0" value="20" data-kind="sqft" required><span class="hint">Printed on the carton. Laminate is often 18–24 sq ft per box.</span></div><div class="field"><label for="f-waste">Waste allowance (%)</label><input id="f-waste" name="waste" type="number" inputmode="decimal" step="any" min="0" value="10" required><span class="hint">10% straight layout, 15% diagonal or herringbone.</span></div><div class="field"><label for="f-pricePerBox">Price per box (optional)</label><input id="f-pricePerBox" name="pricePerBox" type="number" inputmode="decimal" step="any" min="0" value="0" required><span class="hint">Leave at 0 to skip the cost estimate.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How many boxes of flooring do you need?</h2>
+<p>Multiply the room's length by its width, add a waste allowance for the cuts at the ends of
+rows and along walls, divide by the coverage printed on the carton, and round up to whole
+boxes. You can never buy part of a box, so the rounding is not a detail — it is the answer.</p>
+<div class="formula">boxes = length × width × (1 + waste %) ÷ coverage per box, rounded up</div>
+<h2>Worked example: a 12 × 10 ft bedroom</h2>
+<p>The floor is 120 sq ft. With 10% waste for a straight layout you need 132 sq ft of material.
+In cartons covering 20 sq ft each, that is 6.6 boxes — so buy <strong>7 boxes</strong>, giving
+you 140 sq ft to work with. Laid diagonally at 15% waste the same room needs 138 sq ft, which
+is still 7 boxes; in a smaller room that extra 5% is often what tips you into one more carton.</p>
+<h2>Waste by layout</h2>
+<div class="tablewrap"><table>
+<tr><th>Layout</th><th>Waste allowance</th></tr>
+<tr><td>Straight, planks along the long wall, large square room</td><td>5–10%</td></tr>
+<tr><td>Straight, typical room</td><td>10%</td></tr>
+<tr><td>Diagonal (45°) or L-shaped room</td><td>15%</td></tr>
+<tr><td>Herringbone or chevron</td><td>15–20%</td></tr>
+</table></div>
+<p>Measure each room wall to wall at floor level and add closets and hallways as their own
+rectangles — the full method is in
+<a href="../guides/how-to-measure-a-room-for-flooring/">how to measure a room for
+flooring</a>. Remember underlayment and trim are separate purchases: underlayment is sold by
+roll coverage, and trim runs around the perimeter the calculator reports.</p>
+<div class="callout"><strong>Same lot, one spare box.</strong> Buy every box from the same
+production lot so the colour and click profile match, and store one spare box flat indoors.
+A future water leak repair with matching planks is worth far more than the box costs.</div>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many boxes of laminate do I need for a 12×12 room?</h3><p>144 sq ft plus 10% waste is 158.4 sq ft. At 20 sq ft per box that is 8 boxes; at 24 sq ft per box it is 7.</p><h3>How much waste should I add for laminate flooring?</h3><p>About 10% for a straight layout, 15% for diagonal or an L-shaped room, and 15–20% for herringbone. Small, chopped-up rooms waste more than big square ones.</p><h3>Does the calculator include underlayment?</h3><p>No — underlayment is sold separately by the roll. Divide your floor area by the roll's coverage and round up; many rolls cover about 100 sq ft.</p><h3>Should I deduct kitchen cabinets or a bathtub?</h3><p>Deduct anything fixed that the flooring will not go under. When in doubt, leave it in — the extra material becomes your repair stock.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring (guide)</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>

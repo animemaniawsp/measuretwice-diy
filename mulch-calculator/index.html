@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mulch Calculator | Cubic Yards and Bags Needed | MeasureTwice DIY</title>
+<meta name="description" content="Free mulch calculator: bed size and depth in, cubic yards, cubic feet and bags out — with coverage chart and bulk-vs-bags guidance.">
+<!-- TODO before launch: replace SITE_URL with your real domain, e.g. https://measuretwicediy.com -->
+<link rel="canonical" href="SITE_URL/mulch-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Mulch Calculator | Cubic Yards and Bags Needed | MeasureTwice DIY">
+<meta property="og:description" content="Free mulch calculator: bed size and depth in, cubic yards, cubic feet and bags out — with coverage chart and bulk-vs-bags guidance.">
+<meta property="og:url" content="SITE_URL/mulch-calculator/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "SITE_URL/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Mulch Calculator", "url": "SITE_URL/mulch-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free mulch calculator: bed size and depth in, cubic yards, cubic feet and bags out \u2014 with coverage chart and bulk-vs-bags guidance."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bags of mulch are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "13.5 bags of 2 cu ft, 18 bags of 1.5 cu ft, or 9 bags of 3 cu ft \u2014 a cubic yard is 27 cubic feet, so divide 27 by the bag size and round up when buying."}}, {"@type": "Question", "name": "How much mulch do I need for 100 square feet?", "acceptedAnswer": {"@type": "Answer", "text": "At 3 inches deep, 100 sq ft takes 0.93 cubic yards \u2014 13 bags of 2 cu ft. At 2 inches it takes 0.62 yards, or 9 bags."}}, {"@type": "Question", "name": "How deep should mulch be?", "acceptedAnswer": {"@type": "Answer", "text": "2\u20133 inches for most planting beds, up to 4 inches on paths. Keep it a few inches away from trunks and stems."}}, {"@type": "Question", "name": "Is bulk or bagged mulch cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "Bulk usually costs far less per cubic yard once you need a yard or more, even with a delivery fee. For small top-ups, bags win on convenience."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "SITE_URL/"}, {"@type": "ListItem", "position": 2, "name": "Mulch Calculator", "item": "SITE_URL/mulch-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Mulch Calculator</nav>
+<h1 class="page">Mulch Calculator</h1>
+<p class="lede">Enter the bed size and how deep you want the mulch to get cubic yards for bulk delivery and the number of bags to buy.</p>
+
+<section class="tool" aria-label="Mulch calculator">
+<h2>Mulch calculator</h2>
+<form data-tool="mulch" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-length">Bed length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="20" data-kind="ft" required></div><div class="field"><label for="f-width">Bed width (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="10" data-kind="ft" required></div><div class="field"><label for="f-depth">Mulch depth (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-depth" name="depth" type="number" inputmode="decimal" step="any" min="0" value="3" data-kind="in" required><span class="hint">2–3 inches suits most beds.</span></div><div class="field"><label for="f-extra">Extra for settling (%)</label><input id="f-extra" name="extra" type="number" inputmode="decimal" step="any" min="0" value="0" required><span class="hint">5–10% if the ground is uneven.</span></div><div class="field"><label for="f-bagSize">Bag size (cu ft)</label><input id="f-bagSize" name="bagSize" type="number" inputmode="decimal" step="any" min="0" value="2" required><span class="hint">Most bags are 2 cu ft; some are 1.5 or 3.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+
+<h2>How much mulch do you need?</h2>
+<p>Mulch is sold by volume but spread over an area, so the whole job is one conversion: bed area
+times depth gives cubic feet, divide by 27 for cubic yards, divide by the bag size for bags.
+This calculator does all three and rounds bags up, because you cannot buy part of a bag.</p>
+<div class="formula">cubic yards = length × width × depth in inches ÷ 324</div>
+<h2>Worked example: a 20 × 10 ft bed at 3 inches</h2>
+<p>The bed is 200 sq ft. At 3 inches deep that is 50 cubic feet, which is
+<strong>1.85 cubic yards</strong> in bulk, or <strong>25 bags</strong> of 2 cu ft. That is the
+point where bulk delivery usually wins on price: one cubic yard equals 13.5 bags, with no
+plastic to throw away. Under about a yard, bags are simpler.</p>
+<h2>Coverage cheat sheet</h2>
+<div class="tablewrap"><table>
+<tr><th>Depth</th><th>One cubic yard covers</th><th>One 2 cu ft bag covers</th></tr>
+<tr><td>2 inches</td><td>162 sq ft</td><td>12 sq ft</td></tr>
+<tr><td>3 inches</td><td>108 sq ft</td><td>8 sq ft</td></tr>
+<tr><td>4 inches</td><td>81 sq ft</td><td>6 sq ft</td></tr>
+</table></div>
+<p>Deeper is not always better — mulch piled against tree trunks and plant stems invites rot.
+<a href="../guides/mulch-depth-guide/">Our mulch depth guide</a> covers how deep to go for
+beds, trees and paths, and the donut-not-volcano rule for trees.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many bags of mulch are in a cubic yard?</h3><p>13.5 bags of 2 cu ft, 18 bags of 1.5 cu ft, or 9 bags of 3 cu ft — a cubic yard is 27 cubic feet, so divide 27 by the bag size and round up when buying.</p><h3>How much mulch do I need for 100 square feet?</h3><p>At 3 inches deep, 100 sq ft takes 0.93 cubic yards — 13 bags of 2 cu ft. At 2 inches it takes 0.62 yards, or 9 bags.</p><h3>How deep should mulch be?</h3><p>2–3 inches for most planting beds, up to 4 inches on paths. Keep it a few inches away from trunks and stems.</p><h3>Is bulk or bagged mulch cheaper?</h3><p>Bulk usually costs far less per cubic yard once you need a yard or more, even with a delivery fee. For small top-ups, bags win on convenience.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide (guide)</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway? (guide)</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards and fencing.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p>Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>
