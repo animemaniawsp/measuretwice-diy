@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# TODO: replace SITE_URL with your real domain
-Sitemap: SITE_URL/sitemap.xml
+# TODO: replace https://animemaniawsp.github.io/measuretwice-diy with your real domain
+Sitemap: https://animemaniawsp.github.io/measuretwice-diy/sitemap.xml

@@ -11,7 +11,7 @@ Pure static HTML/CSS/JS — no build step.
 4. Deploy. Every future `git push` auto-deploys.
 
 ## Before AdSense / custom domain
-- Replace every `SITE_URL` token with the real domain (canonical, Open Graph, sitemap).
+- Replace every `https://animemaniawsp.github.io/measuretwice-diy` token with the real domain (canonical, Open Graph, sitemap).
 - Replace the placeholder contact email.
 - Put Google's exact line in `ads.txt` after AdSense approval.
 - Add the site to Google Search Console and submit `sitemap.xml`.
