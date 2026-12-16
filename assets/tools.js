@@ -238,4 +238,16 @@ if(typeof document!=="undefined"){
     form.addEventListener("input",run);
     run();
   });
+
+  /* Scroll-reveal: progressive enhancement only */
+  var revealEls=document.querySelectorAll(".card,.tool,.related,.callout,.section-head,.faq");
+  if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en,i){
+        if(en.isIntersecting){ en.target.style.transitionDelay=Math.min(i*70,280)+"ms";
+          en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+    revealEls.forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
+  }
 }

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace https://animemaniawsp.github.io/measuretwice-diy with your real domain
 Sitemap: https://animemaniawsp.github.io/measuretwice-diy/sitemap.xml
