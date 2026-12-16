@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://animemaniawsp.github.io/measuretwice-diy/sitemap.xml
+Sitemap: https://measuretwice-diy.pages.dev/sitemap.xml
