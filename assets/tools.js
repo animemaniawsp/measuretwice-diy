@@ -107,9 +107,20 @@ function fenceCalc(o){
           posts:Math.ceil(net/o.postSpacing)+1,
           pickets:Math.ceil(net*12/(o.picketWidth+o.picketGap)*(1+o.waste/100))};
 }
+function sodCalc(o){
+  pos(o.length,"Lawn length"); pos(o.width,"Lawn width"); nonNeg(o.waste,"Waste");
+  pos(o.rollCoverage,"Coverage per roll"); pos(o.palletCoverage,"Coverage per pallet");
+  var area=o.length*o.width, orderArea=area*(1+o.waste/100);
+  var fullPallets=Math.floor(orderArea/o.palletCoverage);
+  var remainder=orderArea-fullPallets*o.palletCoverage;
+  return {area:area, orderArea:orderArea, rolls:Math.ceil(orderArea/o.rollCoverage),
+          palletsExact:orderArea/o.palletCoverage, palletsOnly:Math.ceil(orderArea/o.palletCoverage),
+          fullPallets:fullPallets, remainderRolls:Math.ceil(remainder/o.rollCoverage)};
+}
 var CALC={paintCalc:paintCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
           flooringCalc:flooringCalc,concreteCalc:concreteCalc,wallpaperCalc:wallpaperCalc,
-          gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc};
+          gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc,
+          sodCalc:sodCalc};
 if(typeof module!=="undefined" && module.exports){ module.exports=CALC; }
 
 if(typeof document!=="undefined"){
@@ -213,7 +224,17 @@ if(typeof document!=="undefined"){
          ["Posts at "+fmt(v.postSpacing,1)+" ft spacing (incl. both ends)", r.posts],
          ["Panels/sections of "+fmt(v.panelWidth,1)+" ft", r.sections],
          ["Pickets incl. "+fmt(v.waste,0)+"% waste (picket fence instead of panels)", r.pickets]],
-        "Panels and pickets are alternatives — buy one system, not both. Corner, end and gate posts may need to be heavier; rails, brackets and post concrete are separate items."); }
+        "Panels and pickets are alternatives — buy one system, not both. Corner, end and gate posts may need to be heavier; rails, brackets and post concrete are separate items."); },
+    sod:function(v){ var r=sodCalc(v), m=v.units==="metric";
+      var mix = r.remainderRolls===0 ? r.fullPallets+" full pallets, nothing extra"
+        : r.fullPallets+" full pallets + "+r.remainderRolls+" loose rolls";
+      render(this,"Order "+r.rolls+" rolls — or "+r.palletsOnly+" pallets",
+        [["Lawn area", m? fmt(r.area*0.092903,1)+" m²" : fmt(r.area,0)+" sq ft"],
+         ["Order area incl. "+fmt(v.waste,0)+"% extra", m? fmt(r.orderArea*0.092903,1)+" m²" : fmt(r.orderArea,0)+" sq ft"],
+         ["Rolls at "+fmt(v.rollCoverage,1)+" sq ft each", r.rolls],
+         ["Pallets at "+fmt(v.palletCoverage,0)+" sq ft each", fmt(r.palletsExact,2)+" (round up to "+r.palletsOnly+")"],
+         ["If your supplier sells both", mix]],
+        "Roll and pallet coverage vary by farm — confirm both figures with your supplier and change them above if theirs differ. Sod is perishable: have the ground prepared and lay it the day it arrives."); }
   };
   document.querySelectorAll("form[data-tool]").forEach(function(form){
     var unitsSel=form.querySelector("[name=units]");
