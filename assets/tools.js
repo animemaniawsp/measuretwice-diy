@@ -117,10 +117,18 @@ function sodCalc(o){
           palletsExact:orderArea/o.palletCoverage, palletsOnly:Math.ceil(orderArea/o.palletCoverage),
           fullPallets:fullPallets, remainderRolls:Math.ceil(remainder/o.rollCoverage)};
 }
+function topsoilCalc(o){
+  pos(o.length,"Bed length"); pos(o.width,"Bed width"); pos(o.depth,"Soil depth");
+  pos(o.beds,"Number of beds"); nonNeg(o.extra,"Extra"); pos(o.bagSize,"Bag size");
+  var perBed=o.length*o.width*(o.depth/12);
+  var cuFt=perBed*o.beds*(1+o.extra/100);
+  return {area:o.length*o.width*o.beds, perBedCuFt:perBed, cuFt:cuFt, cuYd:cuFt/27,
+          bags:Math.ceil(cuFt/o.bagSize), liters:cuFt*28.3168, cuM:cuFt*0.0283168};
+}
 var CALC={paintCalc:paintCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
           flooringCalc:flooringCalc,concreteCalc:concreteCalc,wallpaperCalc:wallpaperCalc,
           gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc,
-          sodCalc:sodCalc};
+          sodCalc:sodCalc,topsoilCalc:topsoilCalc};
 if(typeof module!=="undefined" && module.exports){ module.exports=CALC; }
 
 if(typeof document!=="undefined"){
@@ -234,7 +242,15 @@ if(typeof document!=="undefined"){
          ["Rolls at "+fmt(v.rollCoverage,1)+" sq ft each", r.rolls],
          ["Pallets at "+fmt(v.palletCoverage,0)+" sq ft each", fmt(r.palletsExact,2)+" (round up to "+r.palletsOnly+")"],
          ["If your supplier sells both", mix]],
-        "Roll and pallet coverage vary by farm — confirm both figures with your supplier and change them above if theirs differ. Sod is perishable: have the ground prepared and lay it the day it arrives."); }
+        "Roll and pallet coverage vary by farm — confirm both figures with your supplier and change them above if theirs differ. Sod is perishable: have the ground prepared and lay it the day it arrives."); },
+    topsoil:function(v){ var r=topsoilCalc(v), m=v.units==="metric";
+      render(this, m? "You need about "+fmt(r.cuM,2)+" m³ of topsoil ("+fmt(r.liters,0)+" litres)"
+                    : "You need "+fmt(r.cuYd,2)+" cubic yards of topsoil, or "+r.bags+" bags",
+        [["Total bed area ("+fmt(v.beds,0)+" bed(s))", m? fmt(r.area*0.092903,1)+" m²" : fmt(r.area,0)+" sq ft"],
+         ["Volume per bed before extra", fmt(r.perBedCuFt,1)+" cu ft"],
+         ["Total volume incl. "+fmt(v.extra,0)+"% extra", fmt(r.cuFt,1)+" cu ft ("+fmt(r.cuYd,2)+" cu yd / "+fmt(r.cuM,2)+" m³)"],
+         ["Bags of "+fmt(v.bagSize,2)+" cu ft", r.bags]],
+        "Measure the inside of the bed frame, not the outside. One cubic yard covers 54 sq ft at 6 inches deep or 27 sq ft at 12 inches."); }
   };
   document.querySelectorAll("form[data-tool]").forEach(function(form){
     var unitsSel=form.querySelector("[name=units]");
