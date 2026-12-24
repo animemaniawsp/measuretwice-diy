@@ -125,10 +125,27 @@ function topsoilCalc(o){
   return {area:o.length*o.width*o.beds, perBedCuFt:perBed, cuFt:cuFt, cuYd:cuFt/27,
           bags:Math.ceil(cuFt/o.bagSize), liters:cuFt*28.3168, cuM:cuFt*0.0283168};
 }
+function paverCalc(o){
+  pos(o.length,"Patio length"); pos(o.width,"Patio width");
+  pos(o.paverLength,"Paver length"); pos(o.paverWidth,"Paver width");
+  nonNeg(o.joint,"Joint width"); nonNeg(o.waste,"Waste");
+  pos(o.baseDepth,"Base depth"); pos(o.sandDepth,"Sand depth");
+  pos(o.density,"Density"); pos(o.sandBagSize,"Sand bag size");
+  var area=o.length*o.width;
+  var coverage=(o.paverLength+o.joint)*(o.paverWidth+o.joint)/144;
+  var baseArea=(o.length+1)*(o.width+1);
+  var baseCuFt=baseArea*(o.baseDepth/12), sandCuFt=area*(o.sandDepth/12);
+  return {area:area, coveragePerPaver:coverage,
+          pavers:Math.ceil(area*(1+o.waste/100)/coverage),
+          baseArea:baseArea, baseCuFt:baseCuFt, baseCuYd:baseCuFt/27,
+          baseTons:baseCuFt/27*o.density,
+          sandCuFt:sandCuFt, sandCuYd:sandCuFt/27,
+          sandBags:Math.ceil(sandCuFt/o.sandBagSize)};
+}
 var CALC={paintCalc:paintCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
           flooringCalc:flooringCalc,concreteCalc:concreteCalc,wallpaperCalc:wallpaperCalc,
           gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc,
-          sodCalc:sodCalc,topsoilCalc:topsoilCalc};
+          sodCalc:sodCalc,topsoilCalc:topsoilCalc,paverCalc:paverCalc};
 if(typeof module!=="undefined" && module.exports){ module.exports=CALC; }
 
 if(typeof document!=="undefined"){
@@ -250,7 +267,16 @@ if(typeof document!=="undefined"){
          ["Volume per bed before extra", fmt(r.perBedCuFt,1)+" cu ft"],
          ["Total volume incl. "+fmt(v.extra,0)+"% extra", fmt(r.cuFt,1)+" cu ft ("+fmt(r.cuYd,2)+" cu yd / "+fmt(r.cuM,2)+" m³)"],
          ["Bags of "+fmt(v.bagSize,2)+" cu ft", r.bags]],
-        "Measure the inside of the bed frame, not the outside. One cubic yard covers 54 sq ft at 6 inches deep or 27 sq ft at 12 inches."); }
+        "Measure the inside of the bed frame, not the outside. One cubic yard covers 54 sq ft at 6 inches deep or 27 sq ft at 12 inches."); },
+    paver:function(v){ var r=paverCalc(v), m=v.units==="metric";
+      render(this,"Buy "+r.pavers+" pavers",
+        [["Patio area", m? fmt(r.area*0.092903,1)+" m²" : fmt(r.area,0)+" sq ft"],
+         ["Coverage per paver incl. joint", fmt(r.coveragePerPaver,3)+" sq ft"],
+         ["Crushed-stone base ("+fmt(v.baseDepth,1)+" in, extends 6 in past each edge)",
+          fmt(r.baseCuYd,2)+" cu yd (about "+fmt(r.baseTons,2)+" US tons)"],
+         ["Bedding sand ("+fmt(v.sandDepth,1)+" in)",
+          fmt(r.sandCuFt,1)+" cu ft ("+fmt(r.sandCuYd,2)+" cu yd), or "+r.sandBags+" bags of "+fmt(v.sandBagSize,2)+" cu ft"]],
+        "Base volume is the compacted layer in place — loose stone compacts down, so round the order up to your supplier's next half yard or half ton. Edge restraint, joint sand and geotextile are separate items."); }
   };
   document.querySelectorAll("form[data-tool]").forEach(function(form){
     var unitsSel=form.querySelector("[name=units]");
