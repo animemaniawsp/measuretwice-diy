@@ -142,10 +142,23 @@ function paverCalc(o){
           sandCuFt:sandCuFt, sandCuYd:sandCuFt/27,
           sandBags:Math.ceil(sandCuFt/o.sandBagSize)};
 }
+function stairCalc(o){
+  pos(o.totalRise,"Total rise"); pos(o.targetRiser,"Target riser height");
+  pos(o.treadDepth,"Tread depth");
+  var risers=Math.max(1,Math.round(o.totalRise/o.targetRiser));
+  var treads=Math.max(0,risers-1);
+  var actualRiser=o.totalRise/risers;
+  var totalRun=treads*o.treadDepth;
+  var stringerIn=Math.sqrt(o.totalRise*o.totalRise+totalRun*totalRun);
+  return {risers:risers, treads:treads, actualRiser:actualRiser,
+          totalRun:totalRun, angle:Math.atan(actualRiser/o.treadDepth)*180/Math.PI,
+          stringerIn:stringerIn, stringerFt:stringerIn/12,
+          stockFt:Math.max(8,Math.ceil(stringerIn/12/2)*2)};
+}
 var CALC={paintCalc:paintCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
           flooringCalc:flooringCalc,concreteCalc:concreteCalc,wallpaperCalc:wallpaperCalc,
           gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc,
-          sodCalc:sodCalc,topsoilCalc:topsoilCalc,paverCalc:paverCalc};
+          sodCalc:sodCalc,topsoilCalc:topsoilCalc,paverCalc:paverCalc,stairCalc:stairCalc};
 if(typeof module!=="undefined" && module.exports){ module.exports=CALC; }
 
 if(typeof document!=="undefined"){
@@ -276,7 +289,19 @@ if(typeof document!=="undefined"){
           fmt(r.baseCuYd,2)+" cu yd (about "+fmt(r.baseTons,2)+" US tons)"],
          ["Bedding sand ("+fmt(v.sandDepth,1)+" in)",
           fmt(r.sandCuFt,1)+" cu ft ("+fmt(r.sandCuYd,2)+" cu yd), or "+r.sandBags+" bags of "+fmt(v.sandBagSize,2)+" cu ft"]],
-        "Base volume is the compacted layer in place — loose stone compacts down, so round the order up to your supplier's next half yard or half ton. Edge restraint, joint sand and geotextile are separate items."); }
+        "Base volume is the compacted layer in place — loose stone compacts down, so round the order up to your supplier's next half yard or half ton. Edge restraint, joint sand and geotextile are separate items."); },
+    stair:function(v){ var r=stairCalc(v), m=v.units==="metric";
+      var warn=[];
+      if(r.actualRiser>7.75) warn.push("Warning: each riser is over 7¾ in, the 2021 IRC maximum for most house stairs — lower the target riser height so the flight gains a step.");
+      if(v.treadDepth<10) warn.push("Warning: tread depth is under 10 in, the 2021 IRC minimum for most house stairs.");
+      warn.push("Stringer length is the straight-line diagonal, before end cuts — if it lands close to a stock length, buy the next length up. Check local code for headroom, width, handrails and guards; this calculator sizes the flight only.");
+      render(this, r.risers+" risers and "+r.treads+" treads",
+        [["Actual riser height (all equal)", m? fmt(r.actualRiser*2.54,1)+" cm" : fmt(r.actualRiser,2)+" in"],
+         ["Tread depth (run per step)", m? fmt(v.treadDepth*2.54,1)+" cm" : fmt(v.treadDepth,2)+" in"],
+         ["Total run (floor space the flight needs)", m? fmt(r.totalRun*2.54/100,2)+" m" : fmt(r.totalRun,1)+" in ("+fmt(r.totalRun/12,2)+" ft)"],
+         ["Stair angle", fmt(r.angle,1)+"°"],
+         ["Stringer board, approx. diagonal", m? fmt(r.stringerIn*2.54/100,2)+" m" : fmt(r.stringerFt,2)+" ft — buy "+r.stockFt+" ft stock"]],
+        warn.join(" ")); }
   };
   document.querySelectorAll("form[data-tool]").forEach(function(form){
     var unitsSel=form.querySelector("[name=units]");
