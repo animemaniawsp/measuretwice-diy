@@ -155,10 +155,20 @@ function stairCalc(o){
           stringerIn:stringerIn, stringerFt:stringerIn/12,
           stockFt:Math.max(8,Math.ceil(stringerIn/12/2)*2)};
 }
+function boardFootCalc(o){
+  pos(o.thickness,"Thickness"); pos(o.width,"Width"); pos(o.length,"Length");
+  pos(o.quantity,"Number of boards"); nonNeg(o.pricePerBoardFoot,"Price per board foot");
+  var perBoard=o.thickness*o.width*o.length/12;
+  var total=perBoard*o.quantity;
+  return {perBoard:perBoard, total:total, linearFt:o.length*o.quantity,
+          cuFt:total/12, cuM:total*0.00235974, cost:total*o.pricePerBoardFoot,
+          costPerBoard:perBoard*o.pricePerBoardFoot};
+}
 var CALC={paintCalc:paintCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
           flooringCalc:flooringCalc,concreteCalc:concreteCalc,wallpaperCalc:wallpaperCalc,
           gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc,
-          sodCalc:sodCalc,topsoilCalc:topsoilCalc,paverCalc:paverCalc,stairCalc:stairCalc};
+          sodCalc:sodCalc,topsoilCalc:topsoilCalc,paverCalc:paverCalc,stairCalc:stairCalc,
+          boardFootCalc:boardFootCalc};
 if(typeof module!=="undefined" && module.exports){ module.exports=CALC; }
 
 if(typeof document!=="undefined"){
@@ -301,7 +311,18 @@ if(typeof document!=="undefined"){
          ["Total run (floor space the flight needs)", m? fmt(r.totalRun*2.54/100,2)+" m" : fmt(r.totalRun,1)+" in ("+fmt(r.totalRun/12,2)+" ft)"],
          ["Stair angle", fmt(r.angle,1)+"°"],
          ["Stringer board, approx. diagonal", m? fmt(r.stringerIn*2.54/100,2)+" m" : fmt(r.stringerFt,2)+" ft — buy "+r.stockFt+" ft stock"]],
-        warn.join(" ")); }
+        warn.join(" ")); },
+    boardfoot:function(v){ var r=boardFootCalc(v), m=v.units==="metric";
+      var rows=[["Board feet per board", fmt(r.perBoard,2)+" bf"],
+        ["Total board feet ("+fmt(v.quantity,0)+" board(s))", fmt(r.total,2)+" bf"],
+        ["Total length", m? fmt(r.linearFt*0.3048,1)+" m" : fmt(r.linearFt,1)+" linear ft"],
+        ["Volume", fmt(r.cuFt,2)+" cu ft ("+fmt(r.cuM,3)+" m³)"]];
+      if(v.pricePerBoardFoot>0){
+        rows.push(["Cost per board at $"+fmt(v.pricePerBoardFoot,2)+"/bf","$"+fmt(r.costPerBoard,2)]);
+        rows.push(["Estimated total cost","$"+fmt(r.cost,2)]);
+      }
+      render(this, fmt(r.total,2)+" board feet total", rows,
+        "Enter the size you are billed for: nominal thickness and width for dimension lumber (a 2×6 counts as 2 by 6, not its dressed 1.5 by 5.5), rough thickness in quarters for hardwood. Confirm how your yard tallies before ordering."); }
   };
   document.querySelectorAll("form[data-tool]").forEach(function(form){
     var unitsSel=form.querySelector("[name=units]");

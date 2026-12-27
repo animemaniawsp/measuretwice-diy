@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf6ee">
+<title>Board Foot Calculator | Lumber Volume and Cost | MeasureTwice DIY</title>
+<meta name="description" content="Free board foot calculator: thickness, width, length and quantity in, board feet per board, total volume and lumber cost out.">
+<link rel="canonical" href="https://measuretwice-diy.pages.dev/board-foot-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureTwice DIY">
+<meta property="og:title" content="Board Foot Calculator | Lumber Volume and Cost | MeasureTwice DIY">
+<meta property="og:description" content="Free board foot calculator: thickness, width, length and quantity in, board feet per board, total volume and lumber cost out.">
+<meta property="og:url" content="https://measuretwice-diy.pages.dev/board-foot-calculator/">
+<meta property="og:image" content="https://measuretwice-diy.pages.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MeasureTwice DIY — Home project calculators that show their math">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Board Foot Calculator | Lumber Volume and Cost | MeasureTwice DIY">
+<meta name="twitter:description" content="Free board foot calculator: thickness, width, length and quantity in, board feet per board, total volume and lumber cost out.">
+<meta name="twitter:image" content="https://measuretwice-diy.pages.dev/assets/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "MeasureTwice DIY", "url": "https://measuretwice-diy.pages.dev/", "description": "Home project calculators that show their math"}, {"@type": "WebApplication", "name": "Board Foot Calculator", "url": "https://measuretwice-diy.pages.dev/board-foot-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free board foot calculator: thickness, width, length and quantity in, board feet per board, total volume and lumber cost out."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many board feet are in a 2\u00d76\u00d78?", "acceptedAnswer": {"@type": "Answer", "text": "Eight board feet: 2 \u00d7 6 \u00d7 8 \u00f7 12 = 8. That uses the nominal 2 by 6 size you are billed for; the dressed board measures 1.5 by 5.5 inches, which is 5.5 board feet of true volume."}}, {"@type": "Question", "name": "How do I calculate board feet?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply thickness in inches by width in inches by length in feet, then divide by 12. One board foot is 144 cubic inches \u2014 a piece 1 inch thick, 12 inches wide and 1 foot long. Multiply by the number of boards for a total, and by the price per board foot for the cost."}}, {"@type": "Question", "name": "What does 4/4 and 8/4 lumber mean?", "acceptedAnswer": {"@type": "Answer", "text": "Hardwood thickness is named in quarters of an inch of rough stock: 4/4 is 1 inch thick, 5/4 is 1.25 inches and 8/4 is 2 inches. Enter that rough thickness in the calculator \u2014 hardwood is billed on it even after planing."}}, {"@type": "Question", "name": "How many board feet are in a cubic foot?", "acceptedAnswer": {"@type": "Answer", "text": "Twelve. A cubic foot is 1,728 cubic inches and a board foot is 144 cubic inches, so 1,728 \u00f7 144 = 12 board feet per cubic foot. Divide total board feet by 12 to get cubic feet."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://measuretwice-diy.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Board Foot Calculator", "item": "https://measuretwice-diy.pages.dev/board-foot-calculator/"}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SG59SBH2FS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SG59SBH2FS');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Measure<span>Twice</span> DIY<small>Home project calculators that show their math</small></a>
+<nav class="main" aria-label="Main"><a href="../paint-calculator/">Paint</a><a href="../tile-calculator/">Tile</a><a href="../flooring-calculator/">Flooring</a><a href="../mulch-calculator/">Mulch</a><a href="../guides/">Guides</a><a href="../about/">About</a></nav>
+</div><div class="tape-strip" aria-hidden="true"></div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › Board Foot Calculator</nav>
+<h1 class="page">Board Foot Calculator</h1>
+<p class="lede">Enter the board size, quantity and price per board foot to get board feet per board, the total volume and the lumber cost.</p>
+
+<section class="tool" aria-label="Board foot calculator">
+<h2>Board foot calculator</h2>
+<form data-tool="boardfoot" novalidate>
+<div class="fields"><div class="field"><label for="f-units">Units</label><select id="f-units" name="units"><option value="imperial" selected>Imperial (ft, in, gallons)</option><option value="metric">Metric (m, cm, litres)</option></select></div><div class="field"><label for="f-thickness">Board thickness (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-thickness" name="thickness" type="number" inputmode="decimal" step="any" min="0" value="2" data-kind="in" required><span class="hint">The billed thickness: 2 for a 2×6, 1 for 4/4 hardwood, 2 for 8/4.</span></div><div class="field"><label for="f-width">Board width (<span class="unit-label" data-imp="in" data-met="cm">in</span>)</label><input id="f-width" name="width" type="number" inputmode="decimal" step="any" min="0" value="6" data-kind="in" required><span class="hint">Nominal width for dimension lumber (6 for a 2×6); measured width for hardwood.</span></div><div class="field"><label for="f-length">Board length (<span class="unit-label" data-imp="ft" data-met="m">ft</span>)</label><input id="f-length" name="length" type="number" inputmode="decimal" step="any" min="0" value="8" data-kind="ft" required></div><div class="field"><label for="f-quantity">Number of boards</label><input id="f-quantity" name="quantity" type="number" inputmode="decimal" step="1" min="0" value="10" required><span class="hint">Boards of this same size. Run the calculator again for each other size in your list.</span></div><div class="field"><label for="f-pricePerBoardFoot">Price per board foot ($)</label><input id="f-pricePerBoardFoot" name="pricePerBoardFoot" type="number" inputmode="decimal" step="0.01" min="0" value="4.5" required><span class="hint">Optional — set to 0 if you only need the volume. Use your yard's quoted price.</span></div></div>
+<button class="calc" type="submit">Calculate</button>
+</form>
+<div class="error" role="alert" hidden></div>
+<div class="result" aria-live="polite" hidden></div>
+</section>
+
+<figure class="diagram"><svg viewBox="0 0 320 92" role="img" aria-label="Board Foot Calculator measuring diagram: measure the length and width, multiply for area, then add a waste allowance" fill="none">
+<rect x="8" y="44" width="304" height="40" rx="6" fill="#fbeec4" stroke="#22261f" stroke-width="1.5"/>
+<line x1="20" y1="18" x2="20" y2="38" stroke="#22261f" stroke-width="2"/><text x="20" y="14" font-size="10" text-anchor="middle" fill="#5b6055">0</text><line x1="48" y1="18" x2="48" y2="30" stroke="#22261f" stroke-width="2"/><text x="48" y="14" font-size="10" text-anchor="middle" fill="#5b6055">1</text><line x1="76" y1="18" x2="76" y2="30" stroke="#22261f" stroke-width="2"/><text x="76" y="14" font-size="10" text-anchor="middle" fill="#5b6055">2</text><line x1="104" y1="18" x2="104" y2="30" stroke="#22261f" stroke-width="2"/><text x="104" y="14" font-size="10" text-anchor="middle" fill="#5b6055">3</text><line x1="132" y1="18" x2="132" y2="30" stroke="#22261f" stroke-width="2"/><text x="132" y="14" font-size="10" text-anchor="middle" fill="#5b6055">4</text><line x1="160" y1="18" x2="160" y2="38" stroke="#22261f" stroke-width="2"/><text x="160" y="14" font-size="10" text-anchor="middle" fill="#5b6055">5</text><line x1="188" y1="18" x2="188" y2="30" stroke="#22261f" stroke-width="2"/><text x="188" y="14" font-size="10" text-anchor="middle" fill="#5b6055">6</text><line x1="216" y1="18" x2="216" y2="30" stroke="#22261f" stroke-width="2"/><text x="216" y="14" font-size="10" text-anchor="middle" fill="#5b6055">7</text><line x1="244" y1="18" x2="244" y2="30" stroke="#22261f" stroke-width="2"/><text x="244" y="14" font-size="10" text-anchor="middle" fill="#5b6055">8</text><line x1="272" y1="18" x2="272" y2="30" stroke="#22261f" stroke-width="2"/><text x="272" y="14" font-size="10" text-anchor="middle" fill="#5b6055">9</text><line x1="300" y1="18" x2="300" y2="38" stroke="#22261f" stroke-width="2"/><text x="300" y="14" font-size="10" text-anchor="middle" fill="#5b6055">10</text>
+<path d="M20 84 L300 84" stroke="#8a5c04" stroke-width="2" stroke-dasharray="5 4"/>
+</svg><figcaption>Measure twice: length × width gives the area — then add the waste allowance before you buy.</figcaption></figure>
+
+<h2>How many board feet do you need?</h2>
+<p>A board foot is a unit of lumber <em>volume</em>: one board foot is 144 cubic inches of wood,
+pictured as a board 1 inch thick, 12 inches wide and 1 foot long. Any shape with that volume is
+one board foot, which is why hardwood and rough lumber are priced this way — boards come in
+random widths, and the board foot makes a narrow board and a wide board comparable. Multiply
+thickness and width in inches by length in feet, divide by 12, then multiply by the number of
+boards. That is exactly what this calculator does, and with a price per board foot it turns the
+volume into a cost you can check against the yard's quote.</p>
+<div class="formula">board feet = thickness (in) × width (in) × length (ft) ÷ 12 &nbsp;·&nbsp; cost = board feet × price per board foot</div>
+<h2>Worked example: ten 2×6 boards, 8 ft long</h2>
+<p>One board is 2 × 6 × 8 ÷ 12 = <strong>8 board feet</strong>. Ten boards are
+<strong>80 board feet</strong> and 80 linear feet of lumber. At $4.50 per board foot the lumber
+costs 80 × $4.50 = <strong>$360</strong>, or $36 per board. Notice the shortcut hiding in this
+size: a 2×6 contains exactly 1 board foot per linear foot (2 × 6 ÷ 12), so for 2×6s the price
+per board foot and the price per linear foot are the same number. A 1×6 contains half a board
+foot per linear foot, so $4.50 per board foot is $2.25 per linear foot — the conversion that
+lets you compare a yard pricing by the board foot against one pricing by the foot.</p>
+<h2>Board feet in common board sizes</h2>
+<div class="tablewrap"><table>
+<tr><th>Board (nominal size × length)</th><th>Board feet each</th><th>Board feet per linear foot</th></tr>
+<tr><td>1×6 × 8 ft</td><td>4.00 bf</td><td>0.50</td></tr>
+<tr><td>1×8 × 8 ft</td><td>5.33 bf</td><td>0.67</td></tr>
+<tr><td>2×4 × 8 ft</td><td>5.33 bf</td><td>0.67</td></tr>
+<tr><td>2×6 × 8 ft</td><td>8.00 bf</td><td>1.00</td></tr>
+<tr><td>2×6 × 10 ft</td><td>10.00 bf</td><td>1.00</td></tr>
+<tr><td>2×8 × 10 ft</td><td>13.33 bf</td><td>1.33</td></tr>
+<tr><td>2×10 × 12 ft</td><td>20.00 bf</td><td>1.67</td></tr>
+<tr><td>4×4 × 8 ft</td><td>10.67 bf</td><td>1.33</td></tr>
+</table></div>
+<p>Every row is the same formula — thickness × width × length ÷ 12 — so you can extend the chart
+to any size. What the chart also shows is why thicker stock costs more per foot even before
+species and grade enter the price: a 2×10 carries two and a half times the wood of a 2×4 of the
+same length.</p>
+<h2>Nominal size, actual size, and the size you are billed for</h2>
+<p>Enter the size you are billed for, not the size your tape measure finds. Dimension lumber is
+tallied on its nominal dimensions: a 2×6 is billed as 2 by 6 even though the dressed board
+measures 1.5 by 5.5 inches, so its billed 8 board feet at 8 ft is nominal volume — the true
+dressed volume is 1.5 × 5.5 × 8 ÷ 12 = 5.5 board feet. That is the industry convention, not a
+yard trick, but it means board-foot comparisons only work like for like. Hardwood is tallied
+differently: thickness is named in quarters of an inch of rough stock — 4/4 is 1 inch, 5/4 is
+1.25 inches, 8/4 is 2 inches — and width is the measured width of each board. So an 8/4 hardwood
+board 9 inches wide and 10 ft long is 2 × 9 × 10 ÷ 12 = <strong>15 board feet</strong>, even
+after planing takes it below 2 inches thick. If a yard tallies differently — some round lengths
+or widths by their own rules — their tally governs the invoice, so ask how they count before a
+large order.</p>
+<h2>Planning a lumber list without under-ordering</h2>
+<p>Run the calculator once per board size and add the totals: a project list is rarely one size,
+and mixing sizes into a single average is how estimates drift. Then add boards for defects and
+cuts — rough and hardwood stock in particular contains knots, checks and waney edges you will
+cut around, so buying exactly the finished volume almost guarantees a second trip. Keep the
+price field honest, too: enter the quoted price for the species, grade and thickness you are
+actually buying, because price per board foot rises with thickness and quality, and a single
+blended price hides that. Building with the lumber rather than just pricing it? Our
+<a href="../deck-board-calculator/">deck board calculator</a> works out how many boards a deck
+needs including gap and waste, the <a href="../fence-calculator/">fence calculator</a> counts
+posts, panels and pickets, and the <a href="../stair-calculator/">stair calculator</a> sizes
+risers, treads and stringer stock. Our guide to
+<a href="../guides/deck-board-spacing-and-waste/">deck board spacing and waste</a> covers the
+allowance to add before you order decking.</p>
+<div class="callout"><strong>Board foot ≠ linear foot ≠ square foot.</strong> A linear foot is
+length only, a square foot is face area, and a board foot is volume. The three convert through
+the board's thickness and width — never compare prices quoted in different units without
+converting first.</div>
+
+<section class="source"><h2>Source and further reading</h2><p>Checked against <a href="https://forestry.extension.wisc.edu/files/2023/05/fem_042.pdf" rel="noopener">University of Wisconsin Extension: What Is A Board Foot?</a>: a board foot is a piece of wood 12 inches wide, 12 inches long and 1 inch thick (144 cubic inches), and board feet = thickness (in) × width (in) × length (ft) ÷ 12 — with nominal dimensions for surfaced lumber, so the result is nominal volume, not true dressed volume.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><h3>How many board feet are in a 2×6×8?</h3><p>Eight board feet: 2 × 6 × 8 ÷ 12 = 8. That uses the nominal 2 by 6 size you are billed for; the dressed board measures 1.5 by 5.5 inches, which is 5.5 board feet of true volume.</p><h3>How do I calculate board feet?</h3><p>Multiply thickness in inches by width in inches by length in feet, then divide by 12. One board foot is 144 cubic inches — a piece 1 inch thick, 12 inches wide and 1 foot long. Multiply by the number of boards for a total, and by the price per board foot for the cost.</p><h3>What does 4/4 and 8/4 lumber mean?</h3><p>Hardwood thickness is named in quarters of an inch of rough stock: 4/4 is 1 inch thick, 5/4 is 1.25 inches and 8/4 is 2 inches. Enter that rough thickness in the calculator — hardwood is billed on it even after planing.</p><h3>How many board feet are in a cubic foot?</h3><p>Twelve. A cubic foot is 1,728 cubic inches and a board foot is 144 cubic inches, so 1,728 ÷ 144 = 12 board feet per cubic foot. Divide total board feet by 12 to get cubic feet.</p></section>
+<aside class="related"><h2>Related tools and guides</h2><ul><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../guides/deck-board-spacing-and-waste/">Deck Board Spacing and Waste (guide)</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li><li><a href="../guides/how-many-fence-posts-do-i-need/">How Many Fence Posts Do I Need? (guide)</a></li><li><a href="../stair-calculator/">Stair Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li></ul></aside>
+</div></main>
+
+<footer class="site"><div class="tape-strip" aria-hidden="true"></div><div class="wrap"><div class="cols">
+<div><h3>MeasureTwice DIY</h3><p>Home project calculators that show their math.<br>Free calculators for paint, tile, flooring,<br>mulch, concrete, wallpaper, gravel,<br>drywall, deck boards, fencing, sod, topsoil, pavers, stairs and board feet.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../paint-calculator/">Paint Calculator</a></li><li><a href="../tile-calculator/">Tile Calculator</a></li><li><a href="../flooring-calculator/">Flooring Calculator</a></li><li><a href="../mulch-calculator/">Mulch Calculator</a></li><li><a href="../topsoil-calculator/">Topsoil Calculator</a></li><li><a href="../concrete-calculator/">Concrete Calculator</a></li><li><a href="../wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="../gravel-calculator/">Gravel Calculator</a></li><li><a href="../paver-calculator/">Paver Calculator</a></li><li><a href="../stair-calculator/">Stair Calculator</a></li><li><a href="../board-foot-calculator/">Board Foot Calculator</a></li><li><a href="../drywall-calculator/">Drywall Calculator</a></li><li><a href="../deck-board-calculator/">Deck Board Calculator</a></li><li><a href="../fence-calculator/">Fence Calculator</a></li><li><a href="../sod-calculator/">Sod Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="../guides/how-much-paint-for-a-12x12-room/">How Much Paint for a 12×12 Room?</a></li><li><a href="../guides/how-much-extra-tile-to-buy/">How Much Extra Tile Should You Buy?</a></li><li><a href="../guides/mulch-depth-guide/">Mulch Depth Guide: 2, 3 or 4 Inches?</a></li><li><a href="../guides/how-to-measure-a-room-for-flooring/">How to Measure a Room for Flooring</a></li><li><a href="../guides/concrete-bags-chart/">Concrete Bags Chart: 40, 60 and 80 lb Bags per Yard</a></li><li><a href="../guides/wallpaper-pattern-repeat-explained/">Wallpaper Pattern Repeat, Explained Simply</a></li><li><a href="../guides/how-much-gravel-for-a-driveway/">How Much Gravel for a Driveway?</a></li><li><a href="../guides/how-many-sheets-of-drywall-for-a-12x12-room/">How Many Sheets of Drywall for a 12×12 Room?</a></li><li><a href="../guides/deck-board-spacing-and-waste/">Deck Board Spacing and Waste</a></li><li><a href="../guides/how-many-fence-posts-do-i-need/">How Many Fence Posts Do I Need?</a></li><li><a href="../guides/how-much-sod-for-1000-square-feet/">How Much Sod for 1,000 Square Feet?</a></li><li><a href="../guides/stair-rise-and-run-rules/">Stair Rise and Run Rules</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms &amp; Disclaimer</a></li>
+</ul></div>
+</div>
+<p class="fine">Estimates only — always check the coverage and instructions printed on the product you buy, and local building rules where they apply.</p>
+</div></footer>
+<script src="../assets/tools.js" defer></script>
+</body>
+</html>
