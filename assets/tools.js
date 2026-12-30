@@ -164,7 +164,24 @@ function boardFootCalc(o){
           cuFt:total/12, cuM:total*0.00235974, cost:total*o.pricePerBoardFoot,
           costPerBoard:perBoard*o.pricePerBoardFoot};
 }
-var CALC={paintCalc:paintCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
+function paintCostCalc(o){
+  pos(o.area,"Area to paint"); pos(o.coats,"Coats"); pos(o.coverage,"Coverage");
+  nonNeg(o.pricePerGallon,"Price per gallon"); nonNeg(o.primerCoats,"Primer coats");
+  pos(o.primerCoverage,"Primer coverage"); nonNeg(o.primerPrice,"Primer price per gallon");
+  nonNeg(o.supplies,"Supplies cost"); nonNeg(o.taxPercent,"Tax");
+  var paintGallons=o.area*o.coats/o.coverage;
+  var paintBuy=Math.ceil(paintGallons);
+  var primerGallons=o.primerCoats>0 ? o.area*o.primerCoats/o.primerCoverage : 0;
+  var primerBuy=Math.ceil(primerGallons);
+  var paintCost=paintBuy*o.pricePerGallon;
+  var primerCost=primerBuy*o.primerPrice;
+  var subtotal=paintCost+primerCost+o.supplies;
+  var total=subtotal*(1+o.taxPercent/100);
+  return {paintGallons:paintGallons, paintBuy:paintBuy, paintCost:paintCost,
+          primerGallons:primerGallons, primerBuy:primerBuy, primerCost:primerCost,
+          subtotal:subtotal, total:total, costPerSqFt:total/o.area};
+}
+var CALC={paintCalc:paintCalc,paintCostCalc:paintCostCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
           flooringCalc:flooringCalc,concreteCalc:concreteCalc,wallpaperCalc:wallpaperCalc,
           gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc,
           sodCalc:sodCalc,topsoilCalc:topsoilCalc,paverCalc:paverCalc,stairCalc:stairCalc,
@@ -312,6 +329,18 @@ if(typeof document!=="undefined"){
          ["Stair angle", fmt(r.angle,1)+"°"],
          ["Stringer board, approx. diagonal", m? fmt(r.stringerIn*2.54/100,2)+" m" : fmt(r.stringerFt,2)+" ft — buy "+r.stockFt+" ft stock"]],
         warn.join(" ")); },
+    paintcost:function(v){ var r=paintCostCalc(v), m=v.units==="metric";
+      var rows=[["Paint needed, "+v.coats+" coat(s)", fmt(r.paintGallons,2)+" US gallons — buy "+r.paintBuy],
+        ["Finish paint at $"+fmt(v.pricePerGallon,2)+" per gallon","$"+fmt(r.paintCost,2)]];
+      if(v.primerCoats>0){
+        rows.push(["Primer needed, "+v.primerCoats+" coat(s)", fmt(r.primerGallons,2)+" US gallons — buy "+r.primerBuy]);
+        rows.push(["Primer at $"+fmt(v.primerPrice,2)+" per gallon","$"+fmt(r.primerCost,2)]);
+      } else rows.push(["Primer","Not included"]);
+      rows.push(["Supplies (rollers, tape, trays, drop cloths)","$"+fmt(v.supplies,2)]);
+      if(v.taxPercent>0) rows.push(["Subtotal before "+fmt(v.taxPercent,1)+"% tax","$"+fmt(r.subtotal,2)]);
+      rows.push(["Cost per square foot of wall", m? "$"+fmt(r.costPerSqFt/0.092903,2)+" per m²" : "$"+fmt(r.costPerSqFt,2)+" per sq ft"]);
+      render(this,"Estimated total: $"+fmt(r.total,2),rows,
+        "Cans are rounded up to whole gallons at the prices you entered — prices vary by brand and finish, so use your store's shelf price. Labour, patching compound and trim paint are not included."); },
     boardfoot:function(v){ var r=boardFootCalc(v), m=v.units==="metric";
       var rows=[["Board feet per board", fmt(r.perBoard,2)+" bf"],
         ["Total board feet ("+fmt(v.quantity,0)+" board(s))", fmt(r.total,2)+" bf"],
