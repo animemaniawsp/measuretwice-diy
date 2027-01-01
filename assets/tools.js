@@ -28,6 +28,24 @@ function tileCalc(o){
   return {coveragePerTile:coverage, tiles:tiles, boxes:Math.ceil(tiles/o.perBox),
           areaWithWaste:o.area*(1+o.waste/100)};
 }
+function groutCalc(o){
+  pos(o.area,"Area"); pos(o.tileLength,"Tile length"); pos(o.tileWidth,"Tile width");
+  pos(o.jointWidth,"Joint width"); pos(o.tileThickness,"Tile thickness");
+  nonNeg(o.waste,"Waste"); pos(o.bagSize,"Bag size");
+  /* Joint volume per sq ft: 144*(L+W)/(L*W) is joint length (in) per sq ft;
+     times joint width and tile thickness gives cubic inches. Cement grout
+     at about 110 lb per cubic foot (1728 cu in) matches manufacturer
+     coverage charts closely (e.g. 12x24 tile, 1/8 in joint: ~465 sq ft
+     per 25 lb bag here vs 461 on Custom Building Products' chart). */
+  var lbPerSqFt = 144*(o.tileLength+o.tileWidth)/(o.tileLength*o.tileWidth)
+                * o.jointWidth * o.tileThickness / 1728 * 110;
+  var lbExact = o.area * lbPerSqFt;
+  var lbWithWaste = lbExact * (1 + o.waste/100);
+  return {lbPerSqFt:lbPerSqFt, lbExact:lbExact, lbWithWaste:lbWithWaste,
+          kgWithWaste:lbWithWaste*0.453592,
+          coveragePerBag:o.bagSize/lbPerSqFt,
+          bags:Math.ceil(lbWithWaste/o.bagSize)};
+}
 function mulchCalc(o){
   pos(o.length,"Bed length"); pos(o.width,"Bed width"); pos(o.depth,"Depth");
   nonNeg(o.extra,"Extra"); pos(o.bagSize,"Bag size");
@@ -181,7 +199,7 @@ function paintCostCalc(o){
           primerGallons:primerGallons, primerBuy:primerBuy, primerCost:primerCost,
           subtotal:subtotal, total:total, costPerSqFt:total/o.area};
 }
-var CALC={paintCalc:paintCalc,paintCostCalc:paintCostCalc,tileCalc:tileCalc,mulchCalc:mulchCalc,
+var CALC={paintCalc:paintCalc,paintCostCalc:paintCostCalc,tileCalc:tileCalc,groutCalc:groutCalc,mulchCalc:mulchCalc,
           flooringCalc:flooringCalc,concreteCalc:concreteCalc,wallpaperCalc:wallpaperCalc,
           gravelCalc:gravelCalc,drywallCalc:drywallCalc,deckCalc:deckCalc,fenceCalc:fenceCalc,
           sodCalc:sodCalc,topsoilCalc:topsoilCalc,paverCalc:paverCalc,stairCalc:stairCalc,
@@ -231,6 +249,12 @@ if(typeof document!=="undefined"){
          ["Coverage per tile incl. grout joint", fmt(r.coveragePerTile,3)+" sq ft"],
          ["Boxes at "+fmt(v.perBox,0)+" tiles per box", r.boxes]],
         "Keep one unopened box if the store allows returns — dye lots vary and future repairs need a match."); },
+    grout:function(v){ var r=groutCalc(v), m=v.units==="metric";
+      render(this, "Buy "+r.bags+(r.bags===1?" bag":" bags")+" of grout ("+fmt(v.bagSize,0)+" lb each)",
+        [["Grout needed incl. "+fmt(v.waste,0)+"% extra", fmt(r.lbWithWaste,1)+" lb ("+fmt(r.kgWithWaste,1)+" kg)"],
+         ["Grout per square foot at this tile and joint", fmt(r.lbPerSqFt,3)+" lb"],
+         ["Coverage of one "+fmt(v.bagSize,0)+" lb bag", m? fmt(r.coveragePerBag*0.092903,1)+" m²" : fmt(r.coveragePerBag,0)+" sq ft"]],
+        "Estimate from joint volume at about 110 lb per cubic foot of cement grout — check the coverage chart on your bag, and buy every bag from the same lot so the colour matches."); },
     mulch:function(v){ var r=mulchCalc(v), m=v.units==="metric";
       render(this, m? "You need about "+fmt(r.liters,0)+" litres of mulch"
                     : "You need "+fmt(r.cuYd,2)+" cubic yards, or "+r.bags+" bags",

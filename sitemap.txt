@@ -1,6 +1,7 @@
 https://measuretwice-diy.pages.dev/
 https://measuretwice-diy.pages.dev/paint-calculator/
 https://measuretwice-diy.pages.dev/tile-calculator/
+https://measuretwice-diy.pages.dev/tile-grout-calculator/
 https://measuretwice-diy.pages.dev/flooring-calculator/
 https://measuretwice-diy.pages.dev/mulch-calculator/
 https://measuretwice-diy.pages.dev/concrete-calculator/
